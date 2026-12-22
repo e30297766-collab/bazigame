@@ -3,9 +3,8 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080b12">
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050611">
 <title>BAZIGAME | Minecraft Server</title>
 
 <style>
@@ -14,29 +13,21 @@
 }
 
 :root {
-    --blue: #79c4ff;
-    --cyan: #38d9ff;
-    --purple: #766bff;
-    --green: #65e69b;
-    --red: #ff5555;
-    --background: #080b12;
-    --card: rgba(17, 26, 41, .92);
+    --blue: #5795ff;
+    --purple: #a56cff;
+    --dark: #050611;
+    --card: rgba(13, 16, 34, .88);
 }
-
-html {
-    scroll-behavior: smooth;
-}
-
 
 body {
     margin: 0;
     min-height: 100vh;
     background:
         radial-gradient(ellipse at 50% 45%,
-            #171027 0%,
-            #0b0b19 28%,
-            #050711 65%,
-            #020309 100%);
+        #171027 0%,
+        #0b0b19 28%,
+        #050711 65%,
+        #020309 100%);
     color: white;
     font-family: Tahoma, Arial, sans-serif;
     text-align: center;
@@ -44,7 +35,9 @@ body {
     position: relative;
 }
 
-/* DEEP SPACE */
+/* =========================
+   COSMIC BACKGROUND
+========================= */
 
 .background {
     position: fixed;
@@ -53,738 +46,501 @@ body {
     pointer-events: none;
     overflow: hidden;
     background:
-        radial-gradient(ellipse at 75% 30%,
-            #28144855 0%,
-            transparent 40%),
+        radial-gradient(ellipse at 75% 25%,
+        #24103d 0%, transparent 42%),
         radial-gradient(ellipse at 15% 75%,
-            #102b5050 0%,
-            transparent 42%);
+        #101e42 0%, transparent 45%),
+        radial-gradient(ellipse at 50% 50%,
+        #0b0b1b 0%, #02030a 100%);
 }
 
-/* ستاره های ریز */
-
-.stars {
-    position: absolute;
-    inset: 0;
-    opacity: .9;
-    background-image:
-        radial-gradient(1px 1px at 5% 10%, white 99%, transparent),
-        radial-gradient(1px 1px at 12% 65%, white 99%, transparent),
-        radial-gradient(2px 2px at 18% 30%, #c9caff 99%, transparent),
-        radial-gradient(1px 1px at 25% 80%, white 99%, transparent),
-        radial-gradient(1px 1px at 33% 15%, white 99%, transparent),
-        radial-gradient(2px 2px at 40% 55%, #c7dfff 99%, transparent),
-        radial-gradient(1px 1px at 48% 90%, white 99%, transparent),
-        radial-gradient(1px 1px at 55% 25%, white 99%, transparent),
-        radial-gradient(2px 2px at 63% 70%, #d7caff 99%, transparent),
-        radial-gradient(1px 1px at 70% 12%, white 99%, transparent),
-        radial-gradient(1px 1px at 78% 50%, white 99%, transparent),
-        radial-gradient(2px 2px at 85% 85%, #b9dfff 99%, transparent),
-        radial-gradient(1px 1px at 94% 20%, white 99%, transparent);
-    animation: starTwinkle 8s ease-in-out infinite alternate;
-}
-
-/* ستاره های لایه دوم */
-
+.stars,
 .stars-two {
     position: absolute;
     inset: 0;
-    opacity: .45;
-    background-image:
-        radial-gradient(1px 1px at 8% 45%, white 99%, transparent),
-        radial-gradient(1px 1px at 21% 20%, white 99%, transparent),
-        radial-gradient(1px 1px at 37% 72%, white 99%, transparent),
-        radial-gradient(1px 1px at 52% 42%, white 99%, transparent),
-        radial-gradient(1px 1px at 69% 90%, white 99%, transparent),
-        radial-gradient(1px 1px at 81% 17%, white 99%, transparent),
-        radial-gradient(1px 1px at 96% 65%, white 99%, transparent);
-    animation: starTwinkle 11s ease-in-out infinite alternate-reverse;
+    background-repeat: repeat;
 }
 
-/* کهکشان دوردست */
+.stars {
+    opacity: .85;
+    background-image:
+        radial-gradient(2px 2px at 10% 20%, white 99%, transparent),
+        radial-gradient(1px 1px at 20% 70%, white 99%, transparent),
+        radial-gradient(2px 2px at 35% 35%, #c7caff 99%, transparent),
+        radial-gradient(1px 1px at 48% 85%, white 99%, transparent),
+        radial-gradient(2px 2px at 60% 15%, #d5dfff 99%, transparent),
+        radial-gradient(1px 1px at 75% 55%, white 99%, transparent),
+        radial-gradient(2px 2px at 88% 30%, #c9baff 99%, transparent),
+        radial-gradient(1px 1px at 95% 90%, white 99%, transparent);
+
+    animation: starTwinkle 7s ease-in-out infinite alternate;
+}
+
+.stars-two {
+    opacity: .45;
+    background-image:
+        radial-gradient(1px 1px at 5% 50%, white 99%, transparent),
+        radial-gradient(1px 1px at 25% 15%, white 99%, transparent),
+        radial-gradient(1px 1px at 40% 65%, white 99%, transparent),
+        radial-gradient(1px 1px at 65% 80%, white 99%, transparent),
+        radial-gradient(1px 1px at 82% 12%, white 99%, transparent),
+        radial-gradient(1px 1px at 95% 70%, white 99%, transparent);
+
+    animation: starTwinkle 10s ease-in-out infinite alternate-reverse;
+}
 
 .nebula {
     position: absolute;
     width: 75vw;
     height: 45vh;
     border-radius: 50%;
-    opacity: .18;
+    opacity: .2;
     pointer-events: none;
 }
 
 .nebula-blue {
     top: 5%;
     left: -30%;
-    background:
-        radial-gradient(ellipse,
-            #2354a8 0%,
-            #25205c 30%,
-            #11132d 55%,
-            transparent 72%);
+    background: radial-gradient(
+        ellipse,
+        #263f9b 0%,
+        #25205c 35%,
+        transparent 72%
+    );
     transform: rotate(-25deg);
 }
 
 .nebula-purple {
     bottom: 0;
     right: -30%;
-    background:
-        radial-gradient(ellipse,
-            #7435a8 0%,
-            #30205f 30%,
-            #11132d 55%,
-            transparent 72%);
-    transform: rotate(25deg);
-}
-
-/* شهاب ها */
-
-.shooting-star {
-    position: absolute;
-    top: 18%;
-    left: -150px;
-    width: 110px;
-    height: 1px;
-    opacity: 0;
-    background: linear-gradient(
-        90deg,
-        transparent,
-        #9c9bff,
-        white
+    background: radial-gradient(
+        ellipse,
+        #7435a8 0%,
+        #30205f 35%,
+        transparent 72%
     );
-    transform: rotate(-25deg);
-    animation: shootingStar 15s linear infinite;
-}
-
-.shooting-star-two {
-    top: 60%;
-    width: 75px;
-    animation-delay: 8s;
-}
-
-/* نور ستاره ها */
-
-.space-light {
-    position: absolute;
-    width: 3px;
-    height: 3px;
-    border-radius: 50%;
-    background: white;
-    box-shadow: 0 0 8px 2px #aaaaff77;
-    animation: lightPulse 5s ease-in-out infinite alternate;
-}
-
-.light-one {
-    top: 25%;
-    left: 18%;
-}
-
-.light-two {
-    top: 70%;
-    right: 15%;
-    animation-delay: 2s;
-}
-
-.light-three {
-    top: 45%;
-    right: 35%;
-    animation-delay: 3s;
-}
-
-@keyframes starTwinkle {
-    from { opacity: .35; }
-    to { opacity: .9; }
-}
-
-@keyframes shootingStar {
-    0%, 75% {
-        opacity: 0;
-        transform: translate3d(0,0,0) rotate(-25deg);
-    }
-    78% { opacity: .8; }
-    88% {
-        opacity: .7;
-        transform: translate3d(120vw,45vh,0) rotate(-25deg);
-    }
-    89%,100% { opacity: 0; }
-}
-
-@keyframes lightPulse {
-    from { opacity: .2; }
-    to { opacity: .9; }
-}
-
-}
-
-/* =================================
-   COSMIC BACKGROUND
-   سبک و بدون Blur سنگین
-================================= */
-
-.background {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    overflow: hidden;
-}
-
-/* ستاره های پس زمینه */
-
-.stars {
-    position: absolute;
-    inset: 0;
-    opacity: .7;
-    background-image:
-        radial-gradient(1px 1px at 8% 12%, #fff 99%, transparent),
-        radial-gradient(1px 1px at 19% 34%, #b8dfff 99%, transparent),
-        radial-gradient(2px 2px at 32% 18%, #fff 99%, transparent),
-        radial-gradient(1px 1px at 44% 72%, #b8dfff 99%, transparent),
-        radial-gradient(1px 1px at 58% 27%, #fff 99%, transparent),
-        radial-gradient(2px 2px at 71% 64%, #d7d0ff 99%, transparent),
-        radial-gradient(1px 1px at 83% 19%, #fff 99%, transparent),
-        radial-gradient(1px 1px at 93% 48%, #b8dfff 99%, transparent),
-        radial-gradient(1px 1px at 14% 82%, #fff 99%, transparent),
-        radial-gradient(2px 2px at 64% 88%, #fff 99%, transparent),
-        radial-gradient(1px 1px at 39% 47%, #fff 99%, transparent),
-        radial-gradient(1px 1px at 76% 91%, #b8dfff 99%, transparent);
-    background-size: 100% 100%;
-    animation: starTwinkle 7s ease-in-out infinite alternate;
-}
-
-/* لایه دوم ستاره ها */
-
-.stars-two {
-    position: absolute;
-    inset: 0;
-    opacity: .35;
-    background-image:
-        radial-gradient(1px 1px at 12% 55%, white 99%, transparent),
-        radial-gradient(1px 1px at 27% 90%, white 99%, transparent),
-        radial-gradient(1px 1px at 49% 9%, white 99%, transparent),
-        radial-gradient(2px 2px at 67% 39%, #9bdfff 99%, transparent),
-        radial-gradient(1px 1px at 88% 78%, white 99%, transparent),
-        radial-gradient(1px 1px at 96% 8%, white 99%, transparent);
-    animation: starTwinkle 10s ease-in-out infinite alternate-reverse;
-}
-
-/* سحابی فضایی */
-
-.nebula {
-    position: absolute;
-    width: 65vw;
-    height: 45vh;
-    border-radius: 50%;
-    opacity: .12;
-    pointer-events: none;
-}
-
-.nebula-blue {
-    top: 10%;
-    left: -25%;
-    background: radial-gradient(ellipse, #087dff 0%, #1746a0 35%, transparent 72%);
-    transform: rotate(-25deg);
-}
-
-.nebula-purple {
-    bottom: 5%;
-    right: -25%;
-    background: radial-gradient(ellipse, #7846ff 0%, #352078 38%, transparent 72%);
     transform: rotate(25deg);
 }
 
-/* شهاب */
+/* Shooting stars */
 
 .shooting-star {
     position: absolute;
-    top: 18%;
-    left: -150px;
-    width: 110px;
+    top: 8%;
+    left: -20vw;
+    width: 150px;
     height: 2px;
     opacity: 0;
-    background: linear-gradient(90deg, transparent, #78caff, white);
+    pointer-events: none;
+
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        #777bff 45%,
+        white 100%
+    );
+
     transform: rotate(-25deg);
-    animation: shootingStar 13s linear infinite;
+    transform-origin: center;
+
+    animation: shootingStar 14s linear infinite;
 }
 
 .shooting-star-two {
-    top: 55%;
+    top: 48%;
+    width: 100px;
     animation-delay: 7s;
-    animation-duration: 17s;
-    width: 75px;
-    opacity: 0;
-}
-
-/* نورهای کوچک */
-
-.space-light {
-    position: absolute;
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: #79c4ff;
-    box-shadow: 0 0 9px 2px #38d9ff66;
-    animation: lightPulse 5s ease-in-out infinite alternate;
-}
-
-.light-one {
-    top: 25%;
-    left: 18%;
-}
-
-.light-two {
-    top: 70%;
-    right: 15%;
-    animation-delay: 2s;
-}
-
-.light-three {
-    top: 45%;
-    right: 35%;
-    animation-delay: 3s;
-}
-
-@keyframes starTwinkle {
-    from { opacity: .3; }
-    to { opacity: .85; }
 }
 
 @keyframes shootingStar {
-    0%, 75% {
+    0% {
         opacity: 0;
         transform: translate3d(0, 0, 0) rotate(-25deg);
     }
-    78% {
-        opacity: .8;
+
+    5% {
+        opacity: 1;
     }
-    88% {
-        opacity: .7;
-        transform: translate3d(120vw, 45vh, 0) rotate(-25deg);
-    }
-    89%, 100% {
+
+    38% {
         opacity: 0;
+        transform: translate3d(140vw, 55vh, 0) rotate(-25deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate3d(140vw, 55vh, 0) rotate(-25deg);
     }
 }
 
-@keyframes lightPulse {
-    from { opacity: .25; }
-    to { opacity: .9; }
+@keyframes starTwinkle {
+    from {
+        opacity: .35;
+    }
+
+    to {
+        opacity: .9;
+    }
 }
 
-/* محتوا روی پس زمینه */
+/* =========================
+   MAIN LAYOUT
+========================= */
 
-header, nav, section, footer {
+header,
+nav,
+section,
+footer {
     position: relative;
     z-index: 1;
 }
 
-/* =================================
-   HEADER
-================================= */
-
 header {
-    padding: 45px 15px 15px;
+    padding: 35px 15px 15px;
 }
 
-/* =================================
-   LOGO
-================================= */
-
 .logo-container {
+    position: relative;
     width: 230px;
     height: 230px;
     margin: 0 auto 15px;
-    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
-    opacity: 0;
-    animation: logoEnter 1s ease forwards;
 }
 
 .logo-ring {
     position: absolute;
     inset: 5px;
     border-radius: 50%;
+
     background: conic-gradient(
         from 0deg,
-        transparent 0deg,
-        #38d9ff 65deg,
-        #428bff 120deg,
-        transparent 180deg,
-        #766bff 250deg,
-        #38d9ff 310deg,
-        transparent 360deg
+        transparent,
+        #477aff,
+        #a65cff,
+        transparent,
+        #477aff,
+        transparent
     );
-    animation: rotateRing 5s linear infinite;
-    will-change: transform;
-}
 
-.logo-ring::after {
-    content: "";
-    position: absolute;
-    inset: 3px;
-    border-radius: 50%;
-    background: #080b12;
+    animation: rotateRing 9s linear infinite;
+
+    -webkit-mask: radial-gradient(
+        farthest-side,
+        transparent calc(100% - 3px),
+        #000 calc(100% - 2px)
+    );
+
+    mask: radial-gradient(
+        farthest-side,
+        transparent calc(100% - 3px),
+        #000 calc(100% - 2px)
+    );
 }
 
 .logo-ring-two {
     position: absolute;
-    inset: -5px;
+    inset: 17px;
+    border: 1px dashed #8c75ff;
     border-radius: 50%;
-    border: 1px solid #38d9ff55;
-    border-left-color: transparent;
-    border-bottom-color: #766bff99;
-    animation: rotateReverse 9s linear infinite;
-    will-change: transform;
+    opacity: .65;
+    animation: rotateRing 16s linear infinite reverse;
 }
 
 .logo-ring-three {
     position: absolute;
-    inset: 15px;
+    inset: 29px;
+    border: 1px solid #477aff55;
     border-radius: 50%;
-    border: 1px dashed #79c4ff66;
-    animation: rotateRing 16s linear infinite;
-    will-change: transform;
-}
-
-.logo-aura {
-    position: absolute;
-    width: 165px;
-    height: 165px;
-    border-radius: 50%;
-    background: radial-gradient(circle, #168bff55, transparent 70%);
-    opacity: .5;
-    animation: auraPulse 4s ease-in-out infinite alternate;
 }
 
 .logo {
     width: 145px;
     height: 145px;
-    max-width: 75%;
     object-fit: contain;
-    border-radius: 22px;
     position: relative;
-    z-index: 3;
-    filter: drop-shadow(0 0 10px #38aaff66);
+    z-index: 2;
     animation: logoFloat 4s ease-in-out infinite;
+    filter: drop-shadow(0 0 15px #547bff55);
 }
 
-.orbit {
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    animation: rotateRing 7s linear infinite;
-    will-change: transform;
-    z-index: 4;
+@keyframes rotateRing {
+    to {
+        transform: rotate(360deg);
+    }
 }
 
-.orbit::before {
-    content: "";
-    position: absolute;
-    top: 17px;
-    left: 48px;
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: #38d9ff;
-    box-shadow: 0 0 10px #38d9ff;
+@keyframes logoFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
 }
 
-.orbit::after {
-    content: "";
-    position: absolute;
-    bottom: 20px;
-    right: 40px;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #a38aff;
-    box-shadow: 0 0 12px #766bff;
-}
-
-.orbit-two {
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    animation: rotateReverse 11s linear infinite;
-    will-change: transform;
-    z-index: 4;
-}
-
-.orbit-two::before {
-    content: "";
-    position: absolute;
-    top: 110px;
-    right: 3px;
-    width: 6px;
-    height: 6px;
-    background: white;
-    border-radius: 50%;
-    box-shadow: 0 0 12px white;
-}
-
-/* =================================
-   TITLE
-================================= */
-
-h1 {
-    color: var(--blue);
-    font-size: 38px;
-    letter-spacing: 4px;
+header h1 {
+    font-size: 42px;
+    letter-spacing: 5px;
     margin: 10px 0;
-    text-shadow: 0 0 25px #38aaff55;
-    opacity: 0;
-    animation: fadeDown .8s ease .7s forwards;
+    color: white;
+    text-shadow: 0 0 20px #657fff88;
 }
 
 header p {
-    color: #8ca8c5;
-    letter-spacing: 4px;
+    color: #a8b5d7;
+    letter-spacing: 3px;
     font-size: 13px;
-    opacity: 0;
-    animation: fadeDown .8s ease 1s forwards;
 }
 
-/* =================================
+/* =========================
    NAVIGATION
-================================= */
+========================= */
 
 nav {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
     padding: 20px 12px;
 }
 
-button, .btn {
-    background: linear-gradient(135deg, #17283d, #13243a);
-    color: white;
-    border: 1px solid #315477;
-    padding: 12px 21px;
-    border-radius: 11px;
-    cursor: pointer;
-    font-size: 14px;
-    font-family: inherit;
-    text-decoration: none;
-    transition:
-        transform .25s ease,
-        background .25s ease,
-        border-color .25s ease,
-        box-shadow .25s ease;
-}
-
-button:hover, .btn:hover {
-    background: linear-gradient(135deg, #28527a, #174b79);
-    transform: translateY(-3px);
-    box-shadow: 0 5px 20px #38aaff22;
-    border-color: var(--cyan);
-}
-
 nav button {
-    opacity: 0;
-    animation: fadeDown .6s ease forwards;
+    background: #11152a;
+    color: #dce5ff;
+    border: 1px solid #343c68;
+    border-radius: 12px;
+    padding: 12px 20px;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: .25s;
 }
 
-nav button:nth-child(1) { animation-delay: 1.2s; }
-nav button:nth-child(2) { animation-delay: 1.4s; }
-nav button:nth-child(3) { animation-delay: 1.6s; }
-nav button:nth-child(4) { animation-delay: 1.8s; }
-nav button:nth-child(5) { animation-delay: 2s; }
+nav button:hover,
+nav button.active {
+    background: linear-gradient(135deg, #315cba, #6639a7);
+    border-color: #9c9bff;
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px #536dff33;
+}
 
-/* =================================
-   PAGES
-================================= */
+/* =========================
+   PAGE CONTENT
+========================= */
 
 .page {
     display: none;
-    padding: 20px;
-    opacity: 0;
+    max-width: 760px;
+    width: calc(100% - 30px);
+    margin: 15px auto 35px;
+    padding: 30px 24px;
+
+    background: var(--card);
+    border: 1px solid #34375c;
+    border-radius: 20px;
+
+    box-shadow: 0 10px 40px #00000055;
+
+    animation: pageAppear .45s ease;
 }
 
 .page.active {
     display: block;
-    animation: pageEnter .65s ease forwards;
 }
 
-.page.leaving {
-    display: block;
-    animation: pageLeave .35s ease forwards;
+@keyframes pageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-/* =================================
-   CARDS
-================================= */
-
-.card {
-    max-width: 700px;
-    margin: 15px auto;
-    padding: 30px 20px;
-    background: var(--card);
-    border: 1px solid #29415e;
-    border-radius: 20px;
-    box-shadow:
-        0 10px 35px #0006,
-        inset 0 0 15px #79c4ff08;
-    transition:
-        border-color .3s ease,
-        box-shadow .3s ease;
+.page h2 {
+    color: #9baeff;
+    margin-top: 0;
+    font-size: 25px;
 }
 
-.card:hover {
-    border-color: #3a719e;
-    box-shadow: 0 10px 35px #0008;
+.page p {
+    color: #d1d8ed;
+    line-height: 2.2;
+    font-size: 15px;
 }
 
-h2 {
-    color: var(--blue);
-    text-shadow: 0 0 15px #79c4ff22;
+.page a {
+    color: #8db4ff;
+    text-decoration: none;
 }
 
-h3 {
-    color: #dceaff;
+.page a:hover {
+    color: white;
+    text-decoration: underline;
 }
 
-p {
-    line-height: 2;
-    color: #c2cbd7;
-}
-
-/* =================================
+/* =========================
    SERVER STATUS
-================================= */
+========================= */
 
-.count {
-    font-size: 44px;
-    color: var(--green);
-    font-weight: bold;
-    direction: ltr;
-    margin: 15px 0;
-    text-shadow: 0 0 20px #65e69b33;
+.server-box {
+    margin: 25px auto;
+    padding: 22px;
+    border: 1px solid #3a4777;
+    border-radius: 16px;
+    background: #090d20;
 }
 
-.status {
-    color: var(--green);
+.server-box h3 {
+    color: #b8c5ff;
+    margin-top: 0;
+}
+
+.status-line {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #999;
+    display: inline-block;
+}
+
+.status-online {
+    background: #35e88b;
+    box-shadow: 0 0 12px #35e88b;
+}
+
+.status-offline {
+    background: #ff5555;
+    box-shadow: 0 0 12px #ff5555;
+}
+
+.status-error {
+    background: #ffb347;
+    box-shadow: 0 0 12px #ffb347;
+}
+
+#serverStatus {
     font-weight: bold;
+}
+
+.player-count {
+    color: #dce4ff;
+    font-size: 16px;
+    margin: 15px 0;
+}
+
+.ip-box {
+    direction: ltr;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.ip-address {
+    color: white;
+    font-size: 17px;
+    padding: 12px 15px;
+    border-radius: 10px;
+    border: 1px solid #3c4b82;
+    background: #111831;
+    user-select: all;
+}
+
+.copy-button {
+    background: linear-gradient(135deg, #386bd1, #7045bb);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 18px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.copy-button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.2);
 }
 
 .last-check {
-    color: #8295aa;
-    font-size: 12px;
-    direction: ltr;
+    font-size: 12px !important;
+    color: #8995b7 !important;
 }
 
-/* =================================
-   IP AND COMMANDS
-================================= */
+/* =========================
+   OTHER CONTENT
+========================= */
 
-.ip, .command {
-    direction: ltr;
-    background: #080e18;
-    padding: 13px 18px;
-    border-radius: 10px;
-    display: inline-block;
-    margin: 10px;
-    border: 1px solid #253d58;
+.info-card {
+    background: #10152b;
+    border: 1px solid #303b65;
+    border-radius: 13px;
+    padding: 15px;
+    margin: 15px 0;
 }
 
 .command {
-    color: var(--blue);
-    padding: 12px 16px;
-    box-shadow: inset 0 0 15px #79c4ff08;
+    direction: ltr;
+    display: block;
+    padding: 13px;
+    margin: 12px auto;
+    border-radius: 9px;
+    background: #080d1c;
+    color: #8cb8ff;
+    border: 1px solid #303c69;
+    font-family: monospace;
+    font-size: 14px;
+    max-width: 420px;
+    user-select: all;
 }
 
-.btn {
+.telegram-link {
     display: inline-block;
-    margin-top: 12px;
+    margin: 10px;
+    padding: 13px 22px;
+    border-radius: 11px;
+    background: #1769aa;
+    color: white !important;
+    transition: .2s;
 }
 
-/* =================================
-   FOOTER
-================================= */
+.telegram-link:hover {
+    background: #278ad7;
+    transform: translateY(-3px);
+    text-decoration: none !important;
+}
 
 footer {
-    padding: 35px 15px;
-    color: #78899c;
-    font-size: 13px;
-    animation: fadeDown 1s ease 2.2s both;
+    padding: 20px 10px 30px;
+    color: #75809e;
+    font-size: 12px;
 }
 
-/* =================================
-   ANIMATIONS
-================================= */
-
-@keyframes rotateRing {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-}
-
-@keyframes rotateReverse {
-    from { transform: rotate(360deg); }
-    to { transform: rotate(0deg); }
-}
-
-@keyframes auraPulse {
-    from { opacity: .25; transform: scale(.9); }
-    to { opacity: .5; transform: scale(1.08); }
-}
-
-@keyframes logoFloat {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-5px); }
-}
-
-@keyframes logoEnter {
-    from {
-        opacity: 0;
-        transform: translateY(-70px) scale(.7);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
-
-@keyframes fadeDown {
-    from {
-        opacity: 0;
-        transform: translateY(-25px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes pageEnter {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes pageLeave {
-    from {
-        opacity: 1;
-        transform: translateY(0);
-    }
-    to {
-        opacity: 0;
-        transform: translateY(-20px);
-    }
-}
-
-/* =================================
+/* =========================
    MOBILE OPTIMIZATION
-================================= */
+========================= */
 
 @media (max-width: 600px) {
     header {
-        padding-top: 30px;
+        padding-top: 25px;
     }
 
     .logo-container {
@@ -793,54 +549,42 @@ footer {
     }
 
     .logo {
-        width: 125px;
-        height: 125px;
+        width: 120px;
+        height: 120px;
     }
 
-    .logo-aura {
-        width: 140px;
-        height: 140px;
-    }
-
-    h1 {
+    header h1 {
         font-size: 32px;
     }
 
     nav {
-        gap: 8px;
+        gap: 7px;
     }
 
     nav button {
-        padding: 11px 14px;
+        padding: 10px 13px;
         font-size: 12px;
     }
 
-    .card {
-        padding: 23px 12px;
+    .page {
+        padding: 22px 15px;
     }
 
-    .count {
-        font-size: 37px;
+    .ip-address {
+        font-size: 14px;
     }
 
     .nebula {
-        width: 90vw;
-        height: 35vh;
-        opacity: .09;
-    }
-
-    .shooting-star-two {
-        display: none;
+        opacity: .13;
     }
 }
 
-/* دستگاه های ضعیف و تنظیم کاهش حرکت */
-
 @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
         animation-duration: .01ms !important;
         animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
         scroll-behavior: auto !important;
     }
 }
@@ -849,254 +593,318 @@ footer {
 
 <body>
 
-<!-- پس زمینه فضایی -->
+<!-- SPACE BACKGROUND -->
 
 <div class="background">
-    <div class="stars"></div>
-    <div class="stars-two"></div>
-
     <div class="nebula nebula-blue"></div>
     <div class="nebula nebula-purple"></div>
 
+    <div class="stars"></div>
+    <div class="stars-two"></div>
+
     <div class="shooting-star"></div>
     <div class="shooting-star shooting-star-two"></div>
-
-    <div class="space-light light-one"></div>
-    <div class="space-light light-two"></div>
-    <div class="space-light light-three"></div>
 </div>
 
-<!-- هدر و لوگو -->
+<!-- HEADER -->
 
 <header>
+
     <div class="logo-container">
         <div class="logo-ring"></div>
         <div class="logo-ring-two"></div>
         <div class="logo-ring-three"></div>
-        <div class="logo-aura"></div>
-        <div class="orbit"></div>
-        <div class="orbit-two"></div>
 
-        <img src="./logo.png" class="logo" alt="BAZIGAME Logo">
+        <img
+            src="./logo.png"
+            class="logo"
+            alt="BAZIGAME Logo"
+        >
     </div>
 
     <h1>BAZIGAME</h1>
     <p>MINECRAFT SERVER</p>
+
 </header>
 
-<!-- منو -->
+<!-- NAVIGATION -->
 
 <nav>
-    <button onclick="showPage('home')">صفحه اصلی</button>
-    <button onclick="showPage('join')">آموزش ورود</button>
-    <button onclick="showPage('register')">ساخت اکانت</button>
-    <button onclick="showPage('telegram')">کانال تلگرام</button>
-    <button onclick="showPage('support')">پشتیبانی</button>
+    <button class="active" onclick="showPage('home', this)">
+        صفحه اصلی
+    </button>
+
+    <button onclick="showPage('join', this)">
+        ورود به سرور
+    </button>
+
+    <button onclick="showPage('register', this)">
+        ثبت‌نام و ورود
+    </button>
+
+    <button onclick="showPage('telegram', this)">
+        تلگرام
+    </button>
+
+    <button onclick="showPage('support', this)">
+        پشتیبانی
+    </button>
 </nav>
 
-<!-- صفحه اصلی -->
+<!-- HOME -->
 
 <section id="home" class="page active">
-    <div class="card">
-        <h2>به BAZIGAME خوش آمدید</h2>
 
-        <p class="status" id="status">
-            در حال بررسی سرور...
-        </p>
+    <h2>به BAZIGAME خوش آمدید</h2>
 
-        <div class="count" id="players">-- / --</div>
-        <p>PLAYERS ONLINE</p>
+    <p>
+        به دنیای ماینکرفت ما خوش آمدید!
+        اینجا می‌توانید با دوستانتان بازی کنید
+        و تجربه‌ای جذاب داشته باشید.
+    </p>
 
-        <h3>آدرس سرور</h3>
+    <div class="server-box">
 
-        <div class="ip" id="ip">
-            bazigame.aternos.me:40984
+        <h3>وضعیت سرور</h3>
+
+        <div class="status-line">
+            <span id="statusDot" class="status-dot"></span>
+            <span id="serverStatus">در حال بررسی...</span>
         </div>
 
-        <br>
+        <div class="player-count">
+            بازیکنان آنلاین:
+            <strong id="onlinePlayers">---</strong>
+            /
+            <strong id="maxPlayers">---</strong>
+        </div>
 
-        <button onclick="copyIP()">کپی آدرس سرور</button>
-
-        <p class="last-check" id="lastCheck">
-            Last check: --
+        <p id="lastCheck" class="last-check">
+            در انتظار دریافت اطلاعات...
         </p>
+
+        <div class="ip-box">
+
+            <span class="ip-address" id="serverIP">
+                bazigame.aternos.me:40984
+            </span>
+
+            <button class="copy-button" onclick="copyIP()">
+                کپی آدرس
+            </button>
+
+        </div>
+
     </div>
+
 </section>
 
-<!-- آموزش ورود -->
+<!-- JOIN -->
 
 <section id="join" class="page">
-    <div class="card">
-        <h2>آموزش ورود به سرور</h2>
 
-        <p>۱. وارد Minecraft شو.</p>
-        <p>۲. بخش Multiplayer را باز کن.</p>
-        <p>۳. گزینه Add Server را بزن.</p>
-        <p>۴. آدرس سرور را وارد کن:</p>
+    <h2>چگونه وارد سرور شویم؟</h2>
 
-        <div class="command">
+    <div class="info-card">
+        <p>
+            برای ورود به سرور ابتدا وارد Minecraft Java Edition شوید.
+        </p>
+
+        <p>
+            سپس از قسمت Multiplayer وارد بخش Add Server شوید.
+        </p>
+
+        <p>
+            اطلاعات زیر را وارد کنید:
+        </p>
+
+        <span class="command">
             bazigame.aternos.me:40984
-        </div>
+        </span>
 
-        <p>۵. روی Join Server کلیک کن.</p>
+        <p>
+            در پایان روی Done و سپس Join Server کلیک کنید.
+        </p>
     </div>
+
 </section>
 
-<!-- ساخت اکانت -->
+<!-- REGISTER -->
 
 <section id="register" class="page">
-    <div class="card">
-        <h2>ساخت اکانت</h2>
 
-        <p>اگر برای اولین بار وارد سرور می‌شوی:</p>
+    <h2>ثبت‌نام و ورود به سرور</h2>
 
-        <div class="command">
+    <div class="info-card">
+
+        <h3>ساخت حساب کاربری</h3>
+
+        <p>
+            در اولین ورود به سرور، برای ثبت‌نام از دستور زیر استفاده کنید:
+        </p>
+
+        <span class="command">
             /register Password Password
-        </div>
+        </span>
 
-        <p>به جای Password رمز دلخواه خودت را وارد کن.</p>
+        <p>
+            به‌جای Password رمز دلخواه خودتان را دو بار وارد کنید.
+        </p>
 
-        <h2>ورود به اکانت</h2>
-
-        <div class="command">
-            /login Password
-        </div>
-
-        <p>رمز خودت را به هیچ‌کس نده.</p>
     </div>
+
+    <div class="info-card">
+
+        <h3>ورود به حساب کاربری</h3>
+
+        <p>
+            در دفعات بعدی برای ورود از دستور زیر استفاده کنید:
+        </p>
+
+        <span class="command">
+            /login Password
+        </span>
+
+        <p>
+            رمز عبوری که هنگام ثبت‌نام انتخاب کرده‌اید را وارد کنید.
+        </p>
+
+    </div>
+
 </section>
 
-<!-- تلگرام -->
+<!-- TELEGRAM -->
 
 <section id="telegram" class="page">
-    <div class="card">
-        <h2>کانال تلگرام BAZIGAME</h2>
-        <p>برای اطلاع از اخبار سرور وارد کانال شو.</p>
 
-        <a class="btn"
-           href="https://t.me/Brownno01"
-           target="_blank"
-           rel="noopener">
-            ورود به کانال تلگرام
-        </a>
-    </div>
+    <h2>کانال تلگرام</h2>
+
+    <p>
+        برای اطلاع از اخبار، اطلاعیه‌ها و اتفاقات سرور
+        به کانال تلگرام ما بپیوندید.
+    </p>
+
+    <a
+        class="telegram-link"
+        href="https://t.me/Brownno01"
+        target="_blank"
+        rel="noopener noreferrer"
+    >
+        ورود به کانال تلگرام
+    </a>
+
 </section>
 
-<!-- پشتیبانی -->
+<!-- SUPPORT -->
 
 <section id="support" class="page">
-    <div class="card">
-        <h2>پشتیبانی BAZIGAME</h2>
-        <p>برای ارتباط با مدیریت سرور پیام بده.</p>
 
-        <a class="btn"
-           href="https://t.me/emranso"
-           target="_blank"
-           rel="noopener">
-            ارسال پیام به پشتیبانی
-        </a>
-    </div>
+    <h2>پشتیبانی</h2>
+
+    <p>
+        اگر مشکلی در ورود به سرور یا حساب کاربری دارید،
+        از طریق تلگرام با پشتیبانی در ارتباط باشید.
+    </p>
+
+    <a
+        class="telegram-link"
+        href="https://t.me/emranso"
+        target="_blank"
+        rel="noopener noreferrer"
+    >
+        ارتباط با پشتیبانی
+    </a>
+
 </section>
 
+<!-- FOOTER -->
+
 <footer>
-    © BAZIGAME Minecraft Server
+    © 2026 BAZIGAME - Minecraft Server
 </footer>
 
 <script>
 
-/* =================================
+/* =========================
    PAGE NAVIGATION
-================================= */
+========================= */
 
-let changingPage = false;
+function showPage(pageId, button) {
 
-function showPage(id) {
-    if (changingPage) return;
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+    });
 
-    const current = document.querySelector('.page.active');
-    const next = document.getElementById(id);
+    document.querySelectorAll('nav button').forEach(btn => {
+        btn.classList.remove('active');
+    });
 
-    if (!current || !next || current === next) return;
+    const page = document.getElementById(pageId);
 
-    changingPage = true;
-    current.classList.add('leaving');
+    if (page) {
+        page.classList.add('active');
+    }
 
-    setTimeout(() => {
-        current.classList.remove('active', 'leaving');
-        next.classList.add('active');
+    if (button) {
+        button.classList.add('active');
+    }
 
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
-        });
-
-        setTimeout(() => {
-            changingPage = false;
-        }, 650);
-
-    }, 350);
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
 }
 
-/* =================================
+/* =========================
    COPY SERVER IP
-================================= */
+========================= */
 
 async function copyIP() {
-    const address = document
-        .getElementById('ip')
-        .innerText.trim();
+
+    const ip = 'bazigame.aternos.me:40984';
 
     try {
-        if (navigator.clipboard && window.isSecureContext) {
-            await navigator.clipboard.writeText(address);
-        } else {
-            const input = document.createElement('textarea');
-            input.value = address;
-            input.style.position = 'fixed';
-            input.style.opacity = '0';
+        await navigator.clipboard.writeText(ip);
 
-            document.body.appendChild(input);
-            input.select();
+        const button = document.querySelector('.copy-button');
+        const oldText = button.textContent;
 
-            const success = document.execCommand('copy');
-            input.remove();
+        button.textContent = 'کپی شد!';
 
-            if (!success) throw new Error('Copy failed');
-        }
-
-        alert('آدرس سرور کپی شد!');
+        setTimeout(() => {
+            button.textContent = oldText;
+        }, 1800);
 
     } catch (error) {
-        alert('آدرس سرور: ' + address);
+
+        const textArea = document.createElement('textarea');
+
+        textArea.value = ip;
+        document.body.appendChild(textArea);
+
+        textArea.select();
+        document.execCommand('copy');
+
+        textArea.remove();
+
+        alert('آدرس سرور کپی شد');
     }
 }
 
-/* =================================
-   SERVER API SETTINGS
-================================= */
+/* =========================
+   SERVER STATUS API
+========================= */
 
 const SERVER = 'bazigame.aternos.me:40984';
 
 const API_URLS = [
-    'https://api.mc-status.com/v1/status/java/' +
-        encodeURIComponent(SERVER),
+    `https://api.mc-status.com/v1/status/java/${SERVER}`,
 
-    'https://api.mcstatus.io/v2/status/java/' +
-        encodeURIComponent(SERVER) +
-        '?query=false&timeout=8'
+    `https://api.mcstatus.io/v2/status/java/${SERVER}?query=false&timeout=8`
 ];
 
-const statusElement = document.getElementById('status');
-const playersElement = document.getElementById('players');
-const lastCheckElement = document.getElementById('lastCheck');
+async function requestServerAPI(url) {
 
-let checking = false;
-
-/* =================================
-   REQUEST ONE API
-================================= */
-
-async function requestAPI(url) {
     const controller = new AbortController();
 
     const timeout = setTimeout(() => {
@@ -1104,6 +912,7 @@ async function requestAPI(url) {
     }, 10000);
 
     try {
+
         const response = await fetch(url, {
             method: 'GET',
             cache: 'no-store',
@@ -1111,7 +920,7 @@ async function requestAPI(url) {
         });
 
         if (!response.ok) {
-            throw new Error('HTTP ' + response.status);
+            throw new Error(`HTTP ${response.status}`);
         }
 
         const data = await response.json();
@@ -1127,107 +936,138 @@ async function requestAPI(url) {
     }
 }
 
-/* =================================
-   GET SERVER INFORMATION
-================================= */
-
 async function checkServer() {
+
+    let offlineResponse = null;
     let lastError = null;
 
     for (const url of API_URLS) {
+
         try {
-            return await requestAPI(url);
+
+            const data = await requestServerAPI(url);
+
+            if (data.online === true) {
+                return data;
+            }
+
+            offlineResponse = data;
+
         } catch (error) {
+
             lastError = error;
-            console.warn('API failed:', url, error);
+
+            console.warn(
+                'Server API error:',
+                url,
+                error
+            );
         }
+    }
+
+    if (offlineResponse) {
+        return offlineResponse;
     }
 
     throw lastError || new Error('All APIs failed');
 }
 
-/* =================================
-   SHOW ONLINE
-================================= */
+/* =========================
+   UPDATE SERVER DISPLAY
+========================= */
 
-function showOnline(data) {
-    const online = Number(data.players?.online ?? 0);
-    const max = data.players?.max ?? '?';
-
-    playersElement.innerText = online + ' / ' + max;
-
-    statusElement.innerText = '● سرور آنلاین است';
-    statusElement.style.color = '#65e69b';
-
-    console.log('BAZIGAME ONLINE:', data);
-}
-
-/* =================================
-   SHOW OFFLINE
-================================= */
-
-function showOffline() {
-    playersElement.innerText = '0 / --';
-
-    statusElement.innerText = '● سرور آفلاین است';
-    statusElement.style.color = '#ff5555';
-
-    console.log('BAZIGAME OFFLINE');
-}
-
-/* =================================
-   SHOW API ERROR
-================================= */
-
-function showUnknown(error) {
-    playersElement.innerText = '-- / --';
-
-    statusElement.innerText = '● دریافت وضعیت سرور ناموفق بود';
-    statusElement.style.color = '#ffcc55';
-
-    console.error('BAZIGAME API ERROR:', error);
-}
-
-/* =================================
-   UPDATE SERVER STATUS
-================================= */
+let checkingServer = false;
 
 async function updatePlayers() {
-    if (checking) return;
 
-    checking = true;
+    if (checkingServer) return;
 
-    statusElement.innerText = 'در حال بررسی سرور...';
-    statusElement.style.color = '#79c4ff';
+    checkingServer = true;
+
+    const statusElement =
+        document.getElementById('serverStatus');
+
+    const dotElement =
+        document.getElementById('statusDot');
+
+    const onlineElement =
+        document.getElementById('onlinePlayers');
+
+    const maxElement =
+        document.getElementById('maxPlayers');
+
+    const lastCheckElement =
+        document.getElementById('lastCheck');
 
     try {
+
         const data = await checkServer();
 
-        if (data.online === true) {
-            showOnline(data);
+        if (data.online) {
+
+            statusElement.textContent = 'آنلاین';
+
+            statusElement.style.color = '#35e88b';
+
+            dotElement.className =
+                'status-dot status-online';
+
+            onlineElement.textContent =
+                data.players?.online ?? 0;
+
+            maxElement.textContent =
+                data.players?.max ?? 0;
+
         } else {
-            showOffline();
+
+            statusElement.textContent = 'آفلاین';
+
+            statusElement.style.color = '#ff5555';
+
+            dotElement.className =
+                'status-dot status-offline';
+
+            onlineElement.textContent = '0';
+
+            maxElement.textContent = '0';
         }
 
-    } catch (error) {
-        showUnknown(error);
-
-    } finally {
-        lastCheckElement.innerText =
-            'Last check: ' +
+        lastCheckElement.textContent =
+            'آخرین بررسی: ' +
             new Date().toLocaleTimeString('fa-IR');
 
-        checking = false;
+    } catch (error) {
+
+        console.error(
+            'Could not check server:',
+            error
+        );
+
+        statusElement.textContent =
+            'خطای اتصال به API';
+
+        statusElement.style.color = '#ffb347';
+
+        dotElement.className =
+            'status-dot status-error';
+
+        onlineElement.textContent = '---';
+
+        maxElement.textContent = '---';
+
+        lastCheckElement.textContent =
+            'ارتباط با سرویس بررسی وضعیت برقرار نشد';
     }
+
+    checkingServer = false;
 }
 
-/* =================================
-   START SERVER MONITOR
-================================= */
+/* First check */
 
 updatePlayers();
 
-/* API حدود ۶۰ ثانیه برای هر آدرس کش دارد */
+/* Refresh every 65 seconds */
+
 setInterval(updatePlayers, 65000);
 
 </script>
