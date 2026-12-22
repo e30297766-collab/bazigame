@@ -1,18 +1,742 @@
 
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b12">
+
+<title>BAZIGAME | Minecraft Server</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --blue: #79c4ff;
+    --cyan: #38d9ff;
+    --green: #65e69b;
+    --background: #080b12;
+    --card: rgba(17, 26, 41, .85);
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 50% 0%, #142c49 0%, transparent 45%),
+        radial-gradient(ellipse at 100% 80%, #101a2d 0%, transparent 40%),
+        var(--background);
+    color: white;
+    font-family: Tahoma, Arial, sans-serif;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* پس زمینه نورانی */
+
+.background-glow {
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: .13;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.glow-one {
+    background: #168bff;
+    top: 10%;
+    right: -150px;
+}
+
+.glow-two {
+    background: #00c8ff;
+    bottom: 5%;
+    left: -150px;
+}
+
+/* هدر */
+
+header {
+    padding: 45px 15px 15px;
+}
+
+/* لوگو و حلقه چرخان */
+
+.logo-container {
+    width: 210px;
+    height: 210px;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    opacity: 0;
+    animation: logoEnter 1s ease forwards;
+}
+
+.logo-container::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    border-top-color: var(--cyan);
+    border-right-color: #428bff;
+    border-bottom-color: transparent;
+    border-left-color: #275baf;
+    animation: rotateRing 3s linear infinite;
+    box-shadow:
+        0 -5px 20px #38d9ff33,
+        0 5px 20px #428bff22;
+}
+
+.logo-container::after {
+    content: "";
+    position: absolute;
+    width: 175px;
+    height: 175px;
+    border-radius: 50%;
+    border: 1px dashed #79c4ff55;
+    animation: rotateRingReverse 9s linear infinite;
+}
+
+.logo {
+    width: 145px;
+    height: 145px;
+    max-width: 75%;
+    object-fit: contain;
+    border-radius: 22px;
+    position: relative;
+    z-index: 2;
+    filter: drop-shadow(0 0 15px #38aaff88);
+    animation: logoFloat 3s ease-in-out infinite;
+}
+
+/* نقطه های متحرک دور لوگو */
+
+.orbit {
+    position: absolute;
+    width: 210px;
+    height: 210px;
+    border-radius: 50%;
+    animation: rotateRing 5s linear infinite;
+}
+
+.orbit::before {
+    content: "";
+    position: absolute;
+    top: 17px;
+    left: 32px;
+    width: 9px;
+    height: 9px;
+    background: #65dfff;
+    border-radius: 50%;
+    box-shadow: 0 0 15px #38d9ff;
+}
+
+.orbit::after {
+    content: "";
+    position: absolute;
+    bottom: 20px;
+    right: 25px;
+    width: 6px;
+    height: 6px;
+    background: #79c4ff;
+    border-radius: 50%;
+    box-shadow: 0 0 15px #79c4ff;
+}
+
+h1 {
+    color: var(--blue);
+    font-size: 38px;
+    letter-spacing: 4px;
+    margin: 10px 0;
+    text-shadow: 0 0 25px #38aaff55;
+    opacity: 0;
+    animation: fadeDown .8s ease .7s forwards;
+}
+
+header p {
+    color: #8ca8c5;
+    letter-spacing: 4px;
+    font-size: 13px;
+    opacity: 0;
+    animation: fadeDown .8s ease 1s forwards;
+}
+
+/* منو */
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 20px 12px;
+}
+
+button, .btn {
+    background: linear-gradient(135deg, #17283d, #13243a);
+    color: white;
+    border: 1px solid #315477;
+    padding: 12px 21px;
+    border-radius: 11px;
+    cursor: pointer;
+    font-size: 14px;
+    font-family: inherit;
+    text-decoration: none;
+    transition: .3s ease;
+}
+
+button:hover, .btn:hover {
+    background: linear-gradient(135deg, #28527a, #174b79);
+    transform: translateY(-4px);
+    box-shadow: 0 5px 25px #38aaff33;
+    border-color: var(--cyan);
+}
+
+nav button {
+    opacity: 0;
+    animation: fadeDown .6s ease forwards;
+}
+
+nav button:nth-child(1) { animation-delay: 1.2s; }
+nav button:nth-child(2) { animation-delay: 1.4s; }
+nav button:nth-child(3) { animation-delay: 1.6s; }
+nav button:nth-child(4) { animation-delay: 1.8s; }
+nav button:nth-child(5) { animation-delay: 2s; }
+
+/* صفحات */
+
+.page {
+    display: none;
+    padding: 20px;
+    opacity: 0;
+}
+
+.page.active {
+    display: block;
+    animation: pageEnter .65s ease forwards;
+}
+
+.page.leaving {
+    display: block;
+    animation: pageLeave .35s ease forwards;
+}
+
+/* کارت ها */
+
+.card {
+    max-width: 700px;
+    margin: 15px auto;
+    padding: 30px 20px;
+    background: var(--card);
+    border: 1px solid #29415e;
+    border-radius: 20px;
+    box-shadow:
+        0 10px 40px #0006,
+        inset 0 0 20px #79c4ff08;
+    backdrop-filter: blur(12px);
+    transition: .3s;
+}
+
+.card:hover {
+    border-color: #3a719e;
+    box-shadow:
+        0 10px 45px #0008,
+        0 0 25px #38aaff0c;
+}
+
+h2 {
+    color: var(--blue);
+    text-shadow: 0 0 15px #79c4ff22;
+}
+
+h3 {
+    color: #dceaff;
+}
+
+/* تعداد بازیکنان */
+
+.count {
+    font-size: 44px;
+    color: var(--green);
+    font-weight: bold;
+    direction: ltr;
+    margin: 15px 0;
+    text-shadow: 0 0 20px #65e69b33;
+}
+
+.ip, .command {
+    direction: ltr;
+    background: #080e18;
+    padding: 13px 18px;
+    border-radius: 10px;
+    display: inline-block;
+    margin: 10px;
+    border: 1px solid #253d58;
+}
+
+.command {
+    color: var(--blue);
+    padding: 12px 16px;
+    box-shadow: inset 0 0 15px #79c4ff08;
+}
+
+p {
+    line-height: 2;
+    color: #c2cbd7;
+}
+
+.status {
+    color: var(--green);
+    font-weight: bold;
+}
+
+.last-check {
+    color: #8295aa;
+    font-size: 12px;
+    direction: ltr;
+}
+
+/* دکمه های لینک */
+
+.btn {
+    display: inline-block;
+    margin-top: 12px;
+}
+
+/* فوتر */
+
+footer {
+    padding: 35px 15px;
+    color: #78899c;
+    font-size: 13px;
+    animation: fadeDown 1s ease 2.2s both;
+}
+
+/* انیمیشن ها */
+
+@keyframes rotateRing {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes rotateRingReverse {
+    from {
+        transform: rotate(360deg);
+    }
+    to {
+        transform: rotate(0deg);
+    }
+}
+
+@keyframes logoFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes logoEnter {
+    from {
+        opacity: 0;
+        transform: translateY(-70px) scale(.7);
+        filter: blur(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pageLeave {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+}
+
+/* موبایل */
+
+@media (max-width: 600px) {
+
+    header {
+        padding-top: 30px;
+    }
+
+    .logo-container {
+        width: 180px;
+        height: 180px;
+    }
+
+    .orbit {
+        width: 180px;
+        height: 180px;
+    }
+
+    .logo {
+        width: 125px;
+        height: 125px;
+    }
+
+    .logo-container::after {
+        width: 150px;
+        height: 150px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    nav {
+        gap: 8px;
+    }
+
+    nav button {
+        padding: 11px 14px;
+        font-size: 12px;
+    }
+
+    .card {
+        padding: 23px 12px;
+    }
+
+    .count {
+        font-size: 37px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-glow glow-one"></div>
+<div class="background-glow glow-two"></div>
+
+<header>
+
+    <div class="logo-container">
+
+        <div class="orbit"></div>
+
+        <img
+            src="./logo.png"
+            class="logo"
+            alt="BAZIGAME Logo"
+        >
+
+    </div>
+
+    <h1>BAZIGAME</h1>
+
+    <p>MINECRAFT SERVER</p>
+
+</header>
+
+<nav>
+    <button onclick="showPage('home')">صفحه اصلی</button>
+    <button onclick="showPage('join')">آموزش ورود</button>
+    <button onclick="showPage('register')">ساخت اکانت</button>
+    <button onclick="showPage('telegram')">کانال تلگرام</button>
+    <button onclick="showPage('support')">پشتیبانی</button>
+</nav>
+
+<!-- صفحه اصلی -->
+
+<section id="home" class="page active">
+
+    <div class="card">
+
+        <h2>به BAZIGAME خوش آمدید</h2>
+
+        <p class="status" id="status">
+            در حال بررسی سرور...
+        </p>
+
+        <div class="count" id="players">
+            -- / --
+        </div>
+
+        <p>PLAYERS ONLINE</p>
+
+        <h3>آدرس سرور</h3>
+
+        <div class="ip" id="ip">
+            bazigame.aternos.me:40984
+        </div>
+
+        <br>
+
+        <button onclick="copyIP()">
+            کپی آدرس سرور
+        </button>
+
+        <p class="last-check" id="lastCheck">
+            Last check: --
+        </p>
+
+    </div>
+
+</section>
+
+<!-- آموزش ورود -->
+
+<section id="join" class="page">
+
+    <div class="card">
+
+        <h2>آموزش ورود به سرور</h2>
+
+        <p>۱. وارد Minecraft شو.</p>
+        <p>۲. بخش Multiplayer را باز کن.</p>
+        <p>۳. گزینه Add Server را بزن.</p>
+        <p>۴. آدرس سرور را وارد کن:</p>
+
+        <div class="command">
+            bazigame.aternos.me:40984
+        </div>
+
+        <p>۵. روی Join Server کلیک کن.</p>
+
+    </div>
+
+</section>
+
+<!-- ساخت اکانت -->
+
+<section id="register" class="page">
+
+    <div class="card">
+
+        <h2>ساخت اکانت</h2>
+
+        <p>اگر برای اولین بار وارد سرور می‌شوی:</p>
+
+        <div class="command">
+            /register Password Password
+        </div>
+
+        <p>به جای Password رمز دلخواه خودت را وارد کن.</p>
+
+        <h2>ورود به اکانت</h2>
+
+        <div class="command">
+            /login Password
+        </div>
+
+        <p>رمز خودت را به هیچ‌کس نده.</p>
+
+    </div>
+
+</section>
+
+<!-- تلگرام -->
+
+<section id="telegram" class="page">
+
+    <div class="card">
+
+        <h2>کانال تلگرام BAZIGAME</h2>
+
+        <p>برای اطلاع از اخبار سرور وارد کانال شو.</p>
+
+        <a
+            class="btn"
+            href="https://t.me/Brownno01"
+            target="_blank"
+            rel="noopener"
+        >
+            ورود به کانال تلگرام
+        </a>
+
+    </div>
+
+</section>
+
+<!-- پشتیبانی -->
+
+<section id="support" class="page">
+
+    <div class="card">
+
+        <h2>پشتیبانی BAZIGAME</h2>
+
+        <p>برای ارتباط با مدیریت سرور پیام بده.</p>
+
+        <a
+            class="btn"
+            href="https://t.me/emranso"
+            target="_blank"
+            rel="noopener"
+        >
+            ارسال پیام به پشتیبانی
+        </a>
+
+    </div>
+
+</section>
+
+<footer>
+    © BAZIGAME Minecraft Server
+</footer>
+
+<script>
+
+/* جابه‌جایی بین صفحات */
+
+let changingPage = false;
+
+function showPage(id) {
+
+    if (changingPage) return;
+
+    const current = document.querySelector('.page.active');
+    const next = document.getElementById(id);
+
+    if (!next || !current || current === next) return;
+
+    changingPage = true;
+
+    current.classList.add('leaving');
+
+    setTimeout(() => {
+
+        current.classList.remove('active', 'leaving');
+
+        next.classList.add('active');
+
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+
+        setTimeout(() => {
+            changingPage = false;
+        }, 650);
+
+    }, 350);
+
+}
+
+/* کپی آدرس سرور */
+
+async function copyIP() {
+
+    const address = document
+        .getElementById('ip')
+        .innerText.trim();
+
+    try {
+
+        if (navigator.clipboard && window.isSecureContext) {
+
+            await navigator.clipboard.writeText(address);
+
+            alert('آدرس سرور کپی شد!');
+
+        } else {
+
+            const input = document.createElement('textarea');
+
+            input.value = address;
+            input.style.position = 'fixed';
+            input.style.opacity = '0';
+
+            document.body.appendChild(input);
+
+            input.select();
+
+            const success = document.execCommand('copy');
+
+            input.remove();
+
+            alert(
+                success
+                ? 'آدرس سرور کپی شد!'
+                : 'آدرس سرور: ' + address
+            );
+
+        }
+
+    } catch (error) {
+
+        alert('آدرس سرور: ' + address);
+
+    }
+
+}
+
+/* تنظیمات سرور */
+
 const SERVER = 'bazigame.aternos.me:40984';
 
 const statusElement = document.getElementById('status');
+
 const playersElement = document.getElementById('players');
+
 const lastCheckElement = document.getElementById('lastCheck');
 
 let checking = false;
 
+/* دریافت اطلاعات API */
+
 async function getAPI(url) {
+
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 8000);
+
+    const timeout = setTimeout(() => {
+        controller.abort();
+    }, 8000);
 
     try {
+
         const response = await fetch(url, {
+            method: 'GET',
             cache: 'no-store',
             signal: controller.signal
         });
@@ -24,7 +748,7 @@ async function getAPI(url) {
         const data = await response.json();
 
         if (typeof data.online !== 'boolean') {
-            throw new Error('Invalid response');
+            throw new Error('Invalid API response');
         }
 
         return {
@@ -32,97 +756,163 @@ async function getAPI(url) {
             onlinePlayers: Number(data.players?.online ?? 0),
             maxPlayers: data.players?.max ?? '?'
         };
+
     } finally {
+
         clearTimeout(timeout);
+
     }
+
 }
 
-// API اصلی
+/* API اصلی */
+
 async function checkPrimary() {
-    return await getAPI(
+
+    const url =
         'https://api.mcstatus.io/v2/status/java/' +
-        SERVER + '?query=false'
-    );
+        SERVER + '?query=false';
+
+    return await getAPI(url);
+
 }
 
-// API پشتیبان
+/* API پشتیبان */
+
 async function checkBackup() {
-    return await getAPI(
-        'https://api.mcsrvstat.us/3/' + SERVER
-    );
+
+    const url =
+        'https://api.mcsrvstat.us/3/' + SERVER;
+
+    return await getAPI(url);
+
 }
+
+/* نمایش آنلاین */
 
 function showOnline(data, source) {
+
     playersElement.innerText =
         data.onlinePlayers + ' / ' + data.maxPlayers;
 
-    statusElement.innerText = '● سرور آنلاین است';
+    statusElement.innerText =
+        '● سرور آنلاین است';
+
     statusElement.style.color = '#65e69b';
 
-    console.log('Online:', source, data);
+    console.log('Server online:', source, data);
+
 }
+
+/* نمایش آفلاین */
 
 function showOffline(source) {
+
     playersElement.innerText = '0 / --';
 
-    statusElement.innerText = '● سرور آفلاین است';
+    statusElement.innerText =
+        '● سرور آفلاین است';
+
     statusElement.style.color = '#ff5555';
 
-    console.log('Offline:', source);
+    console.log('Server offline:', source);
+
 }
 
+/* خطای دریافت اطلاعات */
+
 function showUnknown() {
+
     playersElement.innerText = '-- / --';
 
     statusElement.innerText =
         '● دریافت وضعیت ناموفق بود';
 
     statusElement.style.color = '#ffcc55';
+
 }
 
+/* بررسی وضعیت سرور */
+
 async function updatePlayers() {
+
     if (checking) return;
 
     checking = true;
 
-    statusElement.innerText = 'در حال بررسی سرور...';
+    statusElement.innerText =
+        'در حال بررسی سرور...';
+
     statusElement.style.color = '#79c4ff';
 
     try {
+
         let data;
         let source;
 
+        /* API اصلی */
+
         try {
+
             data = await checkPrimary();
+
             source = 'MCSTATUS';
+
         } catch (error) {
-            console.warn('Primary API failed:', error);
+
+            console.warn(
+                'Primary API failed:',
+                error
+            );
+
+            /* API پشتیبان */
 
             data = await checkBackup();
+
             source = 'MCSRVSTAT';
+
         }
 
         if (data.online) {
+
             showOnline(data, source);
+
         } else {
+
             showOffline(source);
+
         }
 
     } catch (error) {
-        console.error('All APIs failed:', error);
+
+        console.error(
+            'All APIs failed:',
+            error
+        );
+
         showUnknown();
+
     } finally {
+
         lastCheckElement.innerText =
             'Last check: ' +
             new Date().toLocaleTimeString('fa-IR');
 
         checking = false;
+
     }
+
 }
 
-// بررسی اولیه
+/* بررسی اولیه */
+
 updatePlayers();
 
-// بررسی مجدد هر ۳۰ ثانیه
-setInterval(updatePlayers, 30000);
+/* بررسی مجدد هر ۳۰ ثانیه */
+
+setInterval(updatePlayers, 10000);
+
 </script>
+
+</body>
+</html>
