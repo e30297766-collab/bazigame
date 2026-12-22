@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -8,919 +7,655 @@
 <title>BAZIGAME | Minecraft Server</title>
 
 <style>
-* {
-    box-sizing: border-box;
+*{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+    margin:0;
+    min-height:100vh;
+    overflow-x:hidden;
+    background:#03040d;
+    color:white;
+    font-family:Tahoma,Arial,sans-serif;
+    text-align:center;
 }
 
-html {
-    scroll-behavior: smooth;
-}
+/* SPACE BACKGROUND */
 
-body {
-    margin: 0;
-    min-height: 100vh;
-    overflow-x: hidden;
-    background: #03040d;
-    color: white;
-    font-family: Tahoma, Arial, sans-serif;
-    text-align: center;
-}
-
-/* =====================================
-   SPACE BACKGROUND
-===================================== */
-
-.background {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    overflow: hidden;
-    pointer-events: none;
+.background{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    overflow:hidden;
+    pointer-events:none;
     background:
-        radial-gradient(ellipse at 50% 45%,
-            #11142c 0%,
-            #080a1b 42%,
-            #03040d 100%);
+        radial-gradient(ellipse at 50% 45%,#111936 0%,#080b1d 45%,#02030a 100%);
 }
 
-.space-cloud {
-    position: absolute;
-    border-radius: 50%;
-    pointer-events: none;
+.background::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    opacity:.18;
+    background-image:
+        radial-gradient(ellipse at 20% 30%,#477aff 0%,transparent 35%),
+        radial-gradient(ellipse at 80% 75%,#7438a2 0%,transparent 38%);
 }
 
-.cloud-one {
-    width: 90vw;
-    height: 55vh;
-    top: 5%;
-    left: -35%;
-    background: radial-gradient(
-        ellipse,
-        #263b8c 0%,
-        #211747 35%,
-        transparent 72%
-    );
-    opacity: .23;
+.space-cloud{
+    position:absolute;
+    border-radius:50%;
+    pointer-events:none;
+    filter:blur(35px);
 }
 
-.cloud-two {
-    width: 85vw;
-    height: 55vh;
-    right: -35%;
-    bottom: 0;
-    background: radial-gradient(
-        ellipse,
-        #7438a2 0%,
-        #29164d 38%,
-        transparent 72%
-    );
-    opacity: .2;
+.cloud-one{
+    width:75vw;height:50vh;
+    top:5%;left:-30%;
+    background:radial-gradient(ellipse,#263b8c 0%,#211747 38%,transparent 72%);
+    opacity:.2;
 }
 
-.cloud-three {
-    width: 75vw;
-    height: 45vh;
-    top: 35%;
-    left: 15%;
-    background: radial-gradient(
-        ellipse,
-        #124e7c 0%,
-        #101b46 40%,
-        transparent 75%
-    );
-    opacity: .15;
+.cloud-two{
+    width:75vw;height:55vh;
+    right:-30%;bottom:0;
+    background:radial-gradient(ellipse,#7438a2 0%,#29164d 38%,transparent 72%);
+    opacity:.18;
 }
 
-/* =====================================
-   BLUE MOON
-===================================== */
-
-.moon-position {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: min(390px, 72vw);
-    aspect-ratio: 1;
-    transform: translate(-50%, -50%);
+.cloud-three{
+    width:65vw;height:45vh;
+    top:35%;left:15%;
+    background:radial-gradient(ellipse,#124e7c 0%,#101b46 40%,transparent 75%);
+    opacity:.13;
 }
 
-.moon-halo {
-    position: absolute;
-    inset: -35%;
-    border-radius: 50%;
+/* REALISTIC BLUE MOON */
+
+.moon-position{
+    position:absolute;
+    top:50%;
+    left:50%;
+    width:min(440px,75vw);
+    aspect-ratio:1;
+    transform:translate(-50%,-50%);
+}
+
+.moon-halo{
+    position:absolute;
+    inset:-38%;
+    border-radius:50%;
     background:
-        radial-gradient(circle,
-            #368fff30 0%,
-            #2869d522 35%,
-            #2445a00c 55%,
-            transparent 72%);
+        radial-gradient(circle,#75bfff25 0%,#368fff19 30%,#2869d510 48%,transparent 72%);
 }
 
-.moon {
-    position: absolute;
-    inset: 8%;
-    border-radius: 50%;
-    overflow: hidden;
+.moon{
+    position:absolute;
+    inset:7%;
+    overflow:hidden;
+    border-radius:50%;
+    isolation:isolate;
 
     background:
-        radial-gradient(
-            circle at 34% 28%,
-            #e0f9ff 0%,
-            #a3e6ff 9%,
-            #5db4e9 26%,
-            #286eaa 54%,
-            #102b59 83%,
-            #07152f 100%
-        );
+        radial-gradient(ellipse at 29% 23%,#f0fcff 0%,#c7eaff 5%,transparent 20%),
+        radial-gradient(ellipse at 40% 40%,#8bc9e9 0%,#548eb9 35%,transparent 70%),
+        radial-gradient(ellipse at 70% 70%,#1d4e83 0%,#102b54 55%,#071329 100%);
 
     box-shadow:
-        0 0 18px #76caff77,
-        0 0 48px #3489ff55,
-        0 0 100px #2356d544,
-        inset -25px -20px 35px #020b25aa,
-        inset 10px 8px 25px #e1faff55;
+        0 0 22px #8bd5ff88,
+        0 0 65px #3489ff55,
+        0 0 125px #2356d533,
+        inset -22px -18px 35px #02091dcc,
+        inset 12px 10px 28px #e1faff55;
 }
 
-/* Surface details */
-
-.moon-texture {
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-
+.moon::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:50%;
+    z-index:1;
+    opacity:.55;
     background:
-        radial-gradient(circle at 23% 30%,
-            #174c7888 0 5%, transparent 6%),
-        radial-gradient(circle at 65% 22%,
-            #d3f4ff66 0 3%, transparent 4%),
-        radial-gradient(circle at 72% 61%,
-            #092c6688 0 7%, transparent 8%),
-        radial-gradient(circle at 35% 76%,
-            #b8eaff55 0 5%, transparent 6%),
-        radial-gradient(circle at 45% 45%,
-            #0d376e88 0 5%, transparent 6%),
-        radial-gradient(circle at 80% 82%,
-            #d5f3ff44 0 4%, transparent 5%),
-        radial-gradient(circle at 15% 65%,
-            #0c356688 0 6%, transparent 7%);
+        radial-gradient(ellipse at 25% 35%,transparent 0 8%,#244c7188 9% 12%,transparent 13%),
+        radial-gradient(ellipse at 65% 23%,#e0f6ff44 0 5%,transparent 12%),
+        radial-gradient(ellipse at 72% 60%,#092c6688 0 9%,transparent 15%),
+        radial-gradient(ellipse at 38% 78%,#b8eaff55 0 5%,transparent 11%),
+        radial-gradient(ellipse at 45% 48%,#0d376e88 0 7%,transparent 13%),
+        radial-gradient(ellipse at 15% 65%,#0c356688 0 8%,transparent 14%),
+        radial-gradient(ellipse at 85% 40%,#d5f3ff44 0 4%,transparent 9%);
 }
 
-/* Crescent shadow */
-
-.moon-shadow {
-    position: absolute;
-    top: -5%;
-    left: 47%;
-    width: 95%;
-    height: 110%;
-    border-radius: 50%;
-
+.moon-texture{
+    position:absolute;
+    inset:0;
+    z-index:2;
+    border-radius:50%;
+    opacity:.4;
     background:
-        radial-gradient(
-            circle at 40% 40%,
-            #020512 0%,
-            #050b20 68%,
-            #101a39 100%
-        );
-
-    box-shadow: -8px 0 18px #6acaff66;
+        repeating-radial-gradient(
+            circle at 35% 35%,
+            transparent 0 5px,
+            #d7efff0b 6px 7px,
+            transparent 8px 13px
+        ),
+        radial-gradient(ellipse at 50% 50%,transparent 30%,#061a35aa 100%);
 }
 
-/* Moon craters */
+.moon-shadow{
+    position:absolute;
+    z-index:3;
+    top:-3%;
+    right:-25%;
+    width:65%;
+    height:106%;
+    border-radius:50%;
+    transform:rotate(-8deg);
+    background:
+        linear-gradient(90deg,#07152a88,#020817ee 65%,#01040c);
+    box-shadow:-12px 0 24px #6acaff44;
+    opacity:.85;
+}
 
-.crater {
-    position: absolute;
-    z-index: 2;
-    border-radius: 50%;
-    background: #0a315a88;
+.crater{
+    position:absolute;
+    z-index:4;
+    border-radius:50%;
+    background:
+        radial-gradient(circle at 35% 30%,#b9e8ff55 0 12%,transparent 35%),
+        radial-gradient(circle at 65% 70%,#092746bb 0 40%,#16446c88 75%,transparent 100%);
     box-shadow:
-        inset 2px 2px 5px #020c2a88,
-        1px 1px 4px #a5eaff55;
+        inset 2px 3px 6px #020b2588,
+        1px 1px 4px #a5eaff44;
 }
 
-.crater-a {
-    width: 20px;
-    height: 20px;
-    top: 25%;
-    left: 22%;
+.crater-a{width:34px;height:34px;top:24%;left:22%}
+.crater-b{width:19px;height:19px;top:57%;left:35%}
+.crater-c{width:27px;height:27px;top:41%;left:62%}
+.crater-d{width:15px;height:15px;top:76%;left:65%}
+.crater-e{width:20px;height:20px;top:14%;left:58%}
+.crater-f{width:12px;height:12px;top:69%;left:17%}
+.crater-g{width:24px;height:24px;top:83%;left:43%}
+.crater-h{width:14px;height:14px;top:34%;left:43%}
+
+/* STARS */
+
+.star-layer{position:absolute;inset:0}
+
+.star{
+    position:absolute;
+    width:2px;height:2px;
+    border-radius:50%;
+    background:#fff;
+    box-shadow:0 0 6px 2px #b9dfff99;
+    animation:starGlow 3s ease-in-out infinite alternate;
 }
 
-.crater-b {
-    width: 12px;
-    height: 12px;
-    top: 58%;
-    left: 34%;
+.star.big{
+    width:4px;height:4px;
+    box-shadow:0 0 8px 2px #b6dfff,0 0 18px #789aff88;
 }
 
-.crater-c {
-    width: 16px;
-    height: 16px;
-    top: 40%;
-    left: 61%;
+.star.cross{
+    width:3px;height:3px;
+    background:white;
+    box-shadow:0 0 8px 2px #a8caff,0 0 18px #648bff;
 }
 
-.crater-d {
-    width: 9px;
-    height: 9px;
-    top: 75%;
-    left: 65%;
+.star.cross::before,.star.cross::after{
+    content:"";
+    position:absolute;
+    background:linear-gradient(transparent,white,transparent);
+    left:50%;top:50%;
+    transform:translate(-50%,-50%);
 }
 
-.crater-e {
-    width: 11px;
-    height: 11px;
-    top: 15%;
-    left: 60%;
+.star.cross::before{width:1px;height:23px}
+.star.cross::after{width:23px;height:1px}
+
+@keyframes starGlow{
+    from{opacity:.25;transform:scale(.7)}
+    to{opacity:1;transform:scale(1.35)}
 }
 
-/* =====================================
-   STAR FIELD
-===================================== */
+.s1{top:8%;left:12%;animation-delay:1s}
+.s2{top:18%;left:80%;animation-delay:2s}
+.s3{top:28%;left:25%;animation-delay:.5s}
+.s4{top:42%;left:90%;animation-delay:1.5s}
+.s5{top:62%;left:8%;animation-delay:2.5s}
+.s6{top:80%;left:25%;animation-delay:1.2s}
+.s7{top:72%;left:85%;animation-delay:3s}
+.s8{top:90%;left:60%;animation-delay:.8s}
+.s9{top:12%;left:50%;animation-delay:2.3s}
+.s10{top:55%;left:72%;animation-delay:1.7s}
+.s11{top:33%;left:65%;animation-delay:.3s}
+.s12{top:85%;left:92%;animation-delay:2.7s}
+.s13{top:20%;left:40%;animation-delay:1.8s}
+.s14{top:47%;left:15%;animation-delay:2.4s}
+.s15{top:68%;left:48%;animation-delay:.7s}
+.s16{top:95%;left:12%;animation-delay:3.2s}
+.s17{top:5%;left:93%;animation-delay:1.1s}
+.s18{top:38%;left:4%;animation-delay:2.9s}
+.s19{top:25%;left:94%;animation-delay:1.4s}
+.s20{top:76%;left:39%;animation-delay:2.1s}
+.s21{top:10%;left:30%;animation-delay:.7s}
+.s22{top:91%;left:78%;animation-delay:1.9s}
+.s23{top:52%;left:4%;animation-delay:2.8s}
+.s24{top:36%;left:78%;animation-delay:1.1s}
 
-.star-layer {
-    position: absolute;
-    inset: 0;
+/* SMALL METEORS - TAIL BEHIND THE HEAD */
+
+.meteor-layer{
+    position:absolute;
+    inset:0;
+    overflow:hidden;
 }
 
-.star {
-    position: absolute;
-    width: 2px;
-    height: 2px;
-    border-radius: 50%;
-    background: white;
-    box-shadow: 0 0 5px 1px #b9dfff99;
-    animation: starGlow 3s ease-in-out infinite alternate;
-}
+.meteor{
+    position:absolute;
+    width:var(--length,75px);
+    height:1.5px;
+    border-radius:50%;
 
-.star.big {
-    width: 4px;
-    height: 4px;
-    box-shadow:
-        0 0 8px 2px #b6dfff,
-        0 0 16px #789aff88;
-}
-
-.star.cross {
-    width: 3px;
-    height: 3px;
-    background: white;
-    box-shadow:
-        0 0 8px 2px #a8caff,
-        0 0 18px #648bff;
-}
-
-.star.cross::before,
-.star.cross::after {
-    content: "";
-    position: absolute;
-    background: linear-gradient(
-        transparent,
-        white,
-        transparent
-    );
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-}
-
-.star.cross::before {
-    width: 1px;
-    height: 23px;
-}
-
-.star.cross::after {
-    width: 23px;
-    height: 1px;
-}
-
-@keyframes starGlow {
-    from {
-        opacity: .25;
-        transform: scale(.7);
-    }
-
-    to {
-        opacity: 1;
-        transform: scale(1.35);
-    }
-}
-
-/* Star positions */
-
-.s1 { top: 8%; left: 12%; animation-delay: 1s; }
-.s2 { top: 18%; left: 80%; animation-delay: 2s; }
-.s3 { top: 28%; left: 25%; animation-delay: .5s; }
-.s4 { top: 42%; left: 90%; animation-delay: 1.5s; }
-.s5 { top: 62%; left: 8%; animation-delay: 2.5s; }
-.s6 { top: 80%; left: 25%; animation-delay: 1.2s; }
-.s7 { top: 72%; left: 85%; animation-delay: 3s; }
-.s8 { top: 90%; left: 60%; animation-delay: .8s; }
-.s9 { top: 12%; left: 50%; animation-delay: 2.3s; }
-.s10 { top: 55%; left: 72%; animation-delay: 1.7s; }
-.s11 { top: 33%; left: 65%; animation-delay: .3s; }
-.s12 { top: 85%; left: 92%; animation-delay: 2.7s; }
-.s13 { top: 20%; left: 40%; animation-delay: 1.8s; }
-.s14 { top: 47%; left: 15%; animation-delay: 2.4s; }
-.s15 { top: 68%; left: 48%; animation-delay: .7s; }
-.s16 { top: 95%; left: 12%; animation-delay: 3.2s; }
-.s17 { top: 5%; left: 93%; animation-delay: 1.1s; }
-.s18 { top: 38%; left: 4%; animation-delay: 2.9s; }
-
-/* =====================================
-   METEOR SHOWER
-===================================== */
-
-.meteor-layer {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-}
-
-.meteor {
-    position: absolute;
-    width: var(--length, 130px);
-    height: 2px;
-    border-radius: 50%;
-
-    background: linear-gradient(
+    background:linear-gradient(
         90deg,
-        transparent,
-        #476eff,
-        #9de4ff,
-        white
+        #ffffff,
+        #9de4ff 12%,
+        #476eff 42%,
+        transparent 100%
     );
 
-    box-shadow:
-        0 0 7px #65baff,
-        0 0 14px #4d83ff77;
-
-    opacity: 0;
-    transform: rotate(-45deg);
-    will-change: transform, opacity;
-
-    animation:
-        meteorFlight var(--duration, 7s) linear infinite;
-
-    animation-delay: var(--delay, 0s);
+    box-shadow:0 0 5px #65baff88;
+    opacity:0;
+    transform:rotate(45deg);
+    transform-origin:left center;
+    will-change:transform,opacity;
+    animation:meteorFlight var(--duration,8s) linear infinite;
+    animation-delay:var(--delay,0s);
 }
 
-.meteor::after {
-    content: "";
-    position: absolute;
-    right: 0;
-    top: -3px;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: white;
-    box-shadow: 0 0 10px 3px #8cd8ff;
+.meteor::after{
+    content:"";
+    position:absolute;
+    left:-2px;
+    top:-2px;
+    width:5px;height:5px;
+    border-radius:50%;
+    background:white;
+    box-shadow:0 0 7px 2px #8cd8ff;
 }
 
-@keyframes meteorFlight {
-    0% {
-        opacity: 0;
-        transform: translate3d(0, 0, 0) rotate(-45deg);
+@keyframes meteorFlight{
+    0%{
+        opacity:0;
+        transform:translate3d(0,0,0) rotate(45deg);
     }
-
-    8% {
-        opacity: 1;
-    }
-
-    72% {
-        opacity: .9;
-    }
-
-    100% {
-        opacity: 0;
-        transform: translate3d(-110vw, -90vh, 0) rotate(-45deg);
+    8%{opacity:1}
+    75%{opacity:.85}
+    100%{
+        opacity:0;
+        transform:translate3d(-85vw,-75vh,0) rotate(45deg);
     }
 }
 
-.m1 {
-    top: 85%;
-    right: -10%;
-    --delay: 0s;
-    --duration: 8s;
-    --length: 150px;
+.m1{top:85%;right:-5%;--delay:0s;--duration:9s;--length:65px}
+.m2{top:65%;right:5%;--delay:2s;--duration:8s;--length:55px}
+.m3{top:95%;right:30%;--delay:4s;--duration:10s;--length:75px}
+.m4{top:45%;right:-5%;--delay:6s;--duration:9s;--length:60px}
+.m5{top:75%;right:50%;--delay:8s;--duration:8s;--length:48px}
+.m6{top:30%;right:-10%;--delay:10s;--duration:10s;--length:70px}
+.m7{top:100%;right:65%;--delay:13s;--duration:9s;--length:55px}
+.m8{top:55%;right:25%;--delay:15s;--duration:8s;--length:65px}
+
+/* WEBSITE */
+
+header,nav,section,footer{
+    position:relative;
+    z-index:2;
 }
 
-.m2 {
-    top: 65%;
-    right: -5%;
-    --delay: 2s;
-    --duration: 7s;
-    --length: 110px;
+header{padding:35px 15px 15px}
+
+.logo-container{
+    position:relative;
+    width:230px;height:230px;
+    margin:0 auto 15px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
 }
 
-.m3 {
-    top: 95%;
-    right: 25%;
-    --delay: 4s;
-    --duration: 9s;
-    --length: 180px;
-}
-
-.m4 {
-    top: 45%;
-    right: -10%;
-    --delay: 6s;
-    --duration: 8s;
-    --length: 120px;
-}
-
-.m5 {
-    top: 75%;
-    right: 45%;
-    --delay: 8s;
-    --duration: 7s;
-    --length: 100px;
-}
-
-.m6 {
-    top: 30%;
-    right: -15%;
-    --delay: 10s;
-    --duration: 9s;
-    --length: 160px;
-}
-
-.m7 {
-    top: 100%;
-    right: 60%;
-    --delay: 13s;
-    --duration: 8s;
-    --length: 130px;
-}
-
-.m8 {
-    top: 55%;
-    right: 20%;
-    --delay: 15s;
-    --duration: 7s;
-    --length: 145px;
-}
-
-/* =====================================
-   WEBSITE LAYOUT
-===================================== */
-
-header,
-nav,
-section,
-footer {
-    position: relative;
-    z-index: 2;
-}
-
-header {
-    padding: 35px 15px 15px;
-}
-
-/* =====================================
-   LOGO - NO SQUARE CORNERS
-===================================== */
-
-.logo-container {
-    position: relative;
-    width: 230px;
-    height: 230px;
-    margin: 0 auto 15px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.logo-ring {
-    position: absolute;
-    inset: 5px;
-    border-radius: 50%;
-
-    background: conic-gradient(
+.logo-ring{
+    position:absolute;
+    inset:5px;
+    border-radius:50%;
+    background:conic-gradient(
         from 0deg,
-        transparent,
-        #477aff,
-        #a65cff,
-        transparent,
-        #477aff,
-        transparent
+        transparent,#477aff,#a65cff,transparent,#477aff,transparent
     );
-
-    animation: rotateRing 9s linear infinite;
-
-    -webkit-mask: radial-gradient(
-        farthest-side,
-        transparent calc(100% - 3px),
-        #000 calc(100% - 2px)
-    );
-
-    mask: radial-gradient(
-        farthest-side,
-        transparent calc(100% - 3px),
-        #000 calc(100% - 2px)
-    );
+    animation:rotateRing 9s linear infinite;
+    -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));
+    mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));
 }
 
-.logo-ring-two {
-    position: absolute;
-    inset: 17px;
-    border: 1px dashed #8c75ff;
-    border-radius: 50%;
-    opacity: .65;
-    animation: rotateRing 16s linear infinite reverse;
+.logo-ring-two{
+    position:absolute;
+    inset:17px;
+    border:1px dashed #8c75ff;
+    border-radius:50%;
+    opacity:.65;
+    animation:rotateRing 16s linear infinite reverse;
 }
 
-.logo-ring-three {
-    position: absolute;
-    inset: 29px;
-    border: 1px solid #477aff55;
-    border-radius: 50%;
+.logo-ring-three{
+    position:absolute;
+    inset:29px;
+    border:1px solid #477aff55;
+    border-radius:50%;
 }
 
-/*
-  Circular clipping removes square image corners.
-  Keep the logo transparent and contained.
-*/
-
-.logo {
-    width: 145px;
-    height: 145px;
-    object-fit: contain;
-    position: relative;
-    z-index: 2;
-
-    border-radius: 50%;
-    clip-path: circle(49% at 50% 50%);
-
-    background: transparent;
-
-    animation: logoFloat 4s ease-in-out infinite;
-
-    filter:
-        drop-shadow(0 0 8px #547bff88)
-        drop-shadow(0 0 18px #547bff44);
+.logo{
+    width:145px;height:145px;
+    object-fit:contain;
+    position:relative;
+    z-index:2;
+    border-radius:50%;
+    clip-path:circle(49% at 50% 50%);
+    background:transparent;
+    animation:logoFloat 4s ease-in-out infinite;
+    filter:drop-shadow(0 0 8px #547bff88) drop-shadow(0 0 18px #547bff44);
 }
 
-@keyframes rotateRing {
-    to {
-        transform: rotate(360deg);
+@keyframes rotateRing{to{transform:rotate(360deg)}}
+@keyframes logoFloat{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-7px)}
+}
+
+header h1{
+    font-size:42px;
+    letter-spacing:5px;
+    margin:10px 0;
+    text-shadow:0 0 20px #657fff88;
+}
+
+header .tagline{
+    color:#d5ddff;
+    font-size:16px;
+    letter-spacing:1px;
+    margin:12px 0 5px;
+    text-shadow:0 0 14px #789aff66;
+}
+
+header .subtitle{
+    color:#8999c5;
+    letter-spacing:3px;
+    font-size:12px;
+}
+
+/* NAVIGATION */
+
+nav{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:10px;
+    padding:20px 12px;
+}
+
+nav button{
+    background:#11152a;
+    color:#dce5ff;
+    border:1px solid #343c68;
+    border-radius:12px;
+    padding:12px 20px;
+    font-family:inherit;
+    font-size:14px;
+    cursor:pointer;
+    transition:.25s;
+}
+
+nav button:hover,nav button.active{
+    background:linear-gradient(135deg,#315cba,#6639a7);
+    border-color:#9c9bff;
+    color:white;
+    transform:translateY(-3px);
+    box-shadow:0 5px 20px #536dff33;
+}
+
+/* PAGES */
+
+.page{
+    display:none;
+    max-width:760px;
+    width:calc(100% - 30px);
+    margin:15px auto 35px;
+    padding:30px 24px;
+    background:rgba(10,13,30,.91);
+    border:1px solid #34375c;
+    border-radius:20px;
+    box-shadow:0 10px 40px #00000055;
+    animation:pageAppear .45s ease;
+}
+
+.page.active{display:block}
+
+@keyframes pageAppear{
+    from{opacity:0;transform:translateY(12px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+.page h2{
+    color:#9baeff;
+    margin-top:0;
+    font-size:25px;
+}
+
+.page p{
+    color:#d1d8ed;
+    line-height:2.2;
+    font-size:15px;
+}
+
+.page a{
+    color:#8db4ff;
+    text-decoration:none;
+}
+
+/* SERVER STATUS */
+
+.server-box{
+    margin:25px auto;
+    padding:22px;
+    border:1px solid #3a4777;
+    border-radius:16px;
+    background:#090d20;
+}
+
+.server-box h3{
+    color:#b8c5ff;
+    margin-top:0;
+}
+
+.status-line{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:10px;
+    margin:18px 0;
+    min-height:25px;
+}
+
+.status-dot{
+    width:10px;height:10px;
+    border-radius:50%;
+    background:#999;
+    display:inline-block;
+    flex-shrink:0;
+}
+
+.status-online{
+    background:#35e88b;
+    box-shadow:0 0 12px #35e88b;
+}
+
+.status-offline{
+    background:#ff5555;
+    box-shadow:0 0 12px #ff5555;
+}
+
+.status-error{
+    background:#ffb347;
+    box-shadow:0 0 12px #ffb347;
+}
+
+#serverStatus{
+    font-weight:bold;
+    color:#ffca68;
+}
+
+#serverStatus.online-text{color:#35e88b}
+#serverStatus.offline-text{color:#ff6262}
+#serverStatus.error-text{color:#ffb347}
+#serverStatus.checking-text{color:#ffca68}
+
+.player-count{
+    color:#dce4ff;
+    font-size:16px;
+    margin:15px 0;
+}
+
+.player-count strong{
+    color:#78caff;
+    font-size:19px;
+    text-shadow:0 0 10px #3489ff55;
+}
+
+.ip-box{
+    direction:ltr;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:20px;
+}
+
+.ip-address{
+    color:white;
+    font-size:17px;
+    padding:12px 15px;
+    border-radius:10px;
+    border:1px solid #3c4b82;
+    background:#111831;
+    user-select:all;
+}
+
+.copy-button{
+    background:linear-gradient(135deg,#386bd1,#7045bb);
+    color:white;
+    border:none;
+    border-radius:10px;
+    padding:12px 18px;
+    font-family:inherit;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.copy-button:hover{
+    transform:translateY(-2px);
+    filter:brightness(1.2);
+}
+
+/* OTHER CONTENT */
+
+.info-card{
+    background:#10152b;
+    border:1px solid #303b65;
+    border-radius:13px;
+    padding:15px;
+    margin:15px 0;
+}
+
+.command{
+    direction:ltr;
+    display:block;
+    padding:13px;
+    margin:12px auto;
+    border-radius:9px;
+    background:#080d1c;
+    color:#8cb8ff;
+    border:1px solid #303c69;
+    font-family:monospace;
+    font-size:14px;
+    max-width:420px;
+    user-select:all;
+}
+
+.telegram-link{
+    display:inline-block;
+    margin:10px;
+    padding:13px 22px;
+    border-radius:11px;
+    background:#1769aa;
+    color:white!important;
+    transition:.2s;
+}
+
+.telegram-link:hover{
+    background:#278ad7;
+    transform:translateY(-3px);
+    text-decoration:none!important;
+}
+
+footer{
+    padding:20px 10px 30px;
+    color:#75809e;
+    font-size:12px;
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+    header{padding-top:25px}
+
+    .logo-container{width:190px;height:190px}
+    .logo{width:120px;height:120px}
+
+    header h1{font-size:32px}
+    header .tagline{font-size:14px}
+
+    nav{gap:7px}
+    nav button{padding:10px 13px;font-size:12px}
+
+    .page{padding:22px 15px}
+    .ip-address{font-size:14px}
+
+    .moon-position{width:min(310px,70vw)}
+    .cloud-one,.cloud-two,.cloud-three{opacity:.12}
+    .crater-a{width:25px;height:25px}
+    .crater-c{width:21px;height:21px}
+}
+
+@media(max-width:380px){
+    .logo-container{width:165px;height:165px}
+    .logo{width:105px;height:105px}
+    header h1{font-size:27px}
+    nav button{padding:9px 10px;font-size:11px}
+    .page{width:calc(100% - 20px)}
+}
+
+@media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{
+        animation:none!important;
+        scroll-behavior:auto!important;
     }
 }
-
-@keyframes logoFloat {
-    0%, 100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-7px);
-    }
-}
-
-header h1 {
-    font-size: 42px;
-    letter-spacing: 5px;
-    margin: 10px 0;
-    text-shadow: 0 0 20px #657fff88;
-}
-
-header p {
-    color: #a8b5d7;
-    letter-spacing: 3px;
-    font-size: 13px;
-}
-
-/* =====================================
-   NAVIGATION
-===================================== */
-
-nav {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    padding: 20px 12px;
-}
-
-nav button {
-    background: #11152a;
-    color: #dce5ff;
-    border: 1px solid #343c68;
-    border-radius: 12px;
-    padding: 12px 20px;
-    font-family: inherit;
-    font-size: 14px;
-    cursor: pointer;
-    transition: .25s;
-}
-
-nav button:hover,
-nav button.active {
-    background: linear-gradient(135deg, #315cba, #6639a7);
-    border-color: #9c9bff;
-    color: white;
-    transform: translateY(-3px);
-    box-shadow: 0 5px 20px #536dff33;
-}
-
-/* =====================================
-   PAGES
-===================================== */
-
-.page {
-    display: none;
-    max-width: 760px;
-    width: calc(100% - 30px);
-    margin: 15px auto 35px;
-    padding: 30px 24px;
-
-    background: rgba(10, 13, 30, .91);
-    border: 1px solid #34375c;
-    border-radius: 20px;
-    box-shadow: 0 10px 40px #00000055;
-
-    animation: pageAppear .45s ease;
-}
-
-.page.active {
-    display: block;
-}
-
-@keyframes pageAppear {
-    from {
-        opacity: 0;
-        transform: translateY(12px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.page h2 {
-    color: #9baeff;
-    margin-top: 0;
-    font-size: 25px;
-}
-
-.page p {
-    color: #d1d8ed;
-    line-height: 2.2;
-    font-size: 15px;
-}
-
-.page a {
-    color: #8db4ff;
-    text-decoration: none;
-}
-
-/* =====================================
-   SERVER STATUS
-===================================== */
-
-.server-box {
-    margin: 25px auto;
-    padding: 22px;
-    border: 1px solid #3a4777;
-    border-radius: 16px;
-    background: #090d20;
-}
-
-.server-box h3 {
-    color: #b8c5ff;
-    margin-top: 0;
-}
-
-.status-line {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-    margin: 15px 0;
-}
-
-.status-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: #999;
-    display: inline-block;
-}
-
-.status-online {
-    background: #35e88b;
-    box-shadow: 0 0 12px #35e88b;
-}
-
-.status-offline {
-    background: #ff5555;
-    box-shadow: 0 0 12px #ff5555;
-}
-
-.status-error {
-    background: #ffb347;
-    box-shadow: 0 0 12px #ffb347;
-}
-
-#serverStatus {
-    font-weight: bold;
-}
-
-.player-count {
-    color: #dce4ff;
-    font-size: 16px;
-    margin: 15px 0;
-}
-
-.ip-box {
-    direction: ltr;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 20px;
-}
-
-.ip-address {
-    color: white;
-    font-size: 17px;
-    padding: 12px 15px;
-    border-radius: 10px;
-    border: 1px solid #3c4b82;
-    background: #111831;
-    user-select: all;
-}
-
-.copy-button {
-    background: linear-gradient(135deg, #386bd1, #7045bb);
-    color: white;
-    border: none;
-    border-radius: 10px;
-    padding: 12px 18px;
-    font-family: inherit;
-    cursor: pointer;
-    transition: .2s;
-}
-
-.copy-button:hover {
-    transform: translateY(-2px);
-    filter: brightness(1.2);
-}
-
-.last-check {
-    font-size: 12px !important;
-    color: #8995b7 !important;
-}
-
-/* =====================================
-   OTHER CONTENT
-===================================== */
-
-.info-card {
-    background: #10152b;
-    border: 1px solid #303b65;
-    border-radius: 13px;
-    padding: 15px;
-    margin: 15px 0;
-}
-
-.command {
-    direction: ltr;
-    display: block;
-    padding: 13px;
-    margin: 12px auto;
-    border-radius: 9px;
-    background: #080d1c;
-    color: #8cb8ff;
-    border: 1px solid #303c69;
-    font-family: monospace;
-    font-size: 14px;
-    max-width: 420px;
-    user-select: all;
-}
-
-.telegram-link {
-    display: inline-block;
-    margin: 10px;
-    padding: 13px 22px;
-    border-radius: 11px;
-    background: #1769aa;
-    color: white !important;
-    transition: .2s;
-}
-
-.telegram-link:hover {
-    background: #278ad7;
-    transform: translateY(-3px);
-    text-decoration: none !important;
-}
-
-footer {
-    padding: 20px 10px 30px;
-    color: #75809e;
-    font-size: 12px;
-}
-
-/* =====================================
-   MOBILE AND TABLET
-===================================== */
-
-@media (max-width: 600px) {
-
-    header {
-        padding-top: 25px;
-    }
-
-    .logo-container {
-        width: 190px;
-        height: 190px;
-    }
-
-    .logo {
-        width: 120px;
-        height: 120px;
-    }
-
-    header h1 {
-        font-size: 32px;
-    }
-
-    nav {
-        gap: 7px;
-    }
-
-    nav button {
-        padding: 10px 13px;
-        font-size: 12px;
-    }
-
-    .page {
-        padding: 22px 15px;
-    }
-
-    .ip-address {
-        font-size: 14px;
-    }
-
-    .moon-position {
-        width: min(300px, 68vw);
-    }
-
-    .meteor {
-        width: 90px;
-    }
-
-    .cloud-one,
-    .cloud-two,
-    .cloud-three {
-        opacity: .12;
-    }
-}
-
-@media (max-width: 380px) {
-
-    .logo-container {
-        width: 165px;
-        height: 165px;
-    }
-
-    .logo {
-        width: 105px;
-        height: 105px;
-    }
-
-    header h1 {
-        font-size: 27px;
-    }
-
-    nav button {
-        padding: 9px 10px;
-        font-size: 11px;
-    }
-
-    .page {
-        width: calc(100% - 20px);
-    }
-}
-
-/* Reduced motion support */
-
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        animation: none !important;
-        scroll-behavior: auto !important;
-    }
-}
-
 </style>
 </head>
 
 <body>
-
-<!-- SPACE BACKGROUND -->
 
 <div class="background">
 
@@ -928,14 +663,11 @@ footer {
     <div class="space-cloud cloud-two"></div>
     <div class="space-cloud cloud-three"></div>
 
-    <!-- CENTER MOON -->
-
     <div class="moon-position">
-
         <div class="moon-halo"></div>
 
         <div class="moon">
-
+            <div class="moon-shadow"></div>
             <div class="moon-texture"></div>
 
             <div class="crater crater-a"></div>
@@ -943,17 +675,13 @@ footer {
             <div class="crater crater-c"></div>
             <div class="crater crater-d"></div>
             <div class="crater crater-e"></div>
-
-            <div class="moon-shadow"></div>
-
+            <div class="crater crater-f"></div>
+            <div class="crater crater-g"></div>
+            <div class="crater crater-h"></div>
         </div>
-
     </div>
 
-    <!-- STARS -->
-
     <div class="star-layer">
-
         <span class="star s1"></span>
         <span class="star s2 big"></span>
         <span class="star s3"></span>
@@ -972,13 +700,15 @@ footer {
         <span class="star s16"></span>
         <span class="star s17 cross"></span>
         <span class="star s18"></span>
-
+        <span class="star s19 big"></span>
+        <span class="star s20"></span>
+        <span class="star s21"></span>
+        <span class="star s22 cross"></span>
+        <span class="star s23"></span>
+        <span class="star s24 big"></span>
     </div>
 
-    <!-- METEORS -->
-
     <div class="meteor-layer">
-
         <span class="meteor m1"></span>
         <span class="meteor m2"></span>
         <span class="meteor m3"></span>
@@ -987,61 +717,31 @@ footer {
         <span class="meteor m6"></span>
         <span class="meteor m7"></span>
         <span class="meteor m8"></span>
-
     </div>
 
 </div>
 
-<!-- HEADER -->
-
 <header>
-
     <div class="logo-container">
-
         <div class="logo-ring"></div>
         <div class="logo-ring-two"></div>
         <div class="logo-ring-three"></div>
 
-        <img
-            src="./logo.png"
-            class="logo"
-            alt="BAZIGAME Logo"
-        >
-
+        <img src="./logo.png" class="logo" alt="BAZIGAME Logo">
     </div>
 
     <h1>BAZIGAME</h1>
-    <p>MINECRAFT SERVER</p>
-
+    <p class="tagline">سروری متفاوت برای نفراتی متفاوت</p>
+    <p class="subtitle">MINECRAFT SERVER</p>
 </header>
 
-<!-- NAVIGATION -->
-
 <nav>
-
-    <button class="active" onclick="showPage('home', this)">
-        صفحه اصلی
-    </button>
-
-    <button onclick="showPage('join', this)">
-        ورود به سرور
-    </button>
-
-    <button onclick="showPage('register', this)">
-        ثبت‌نام و ورود
-    </button>
-
-    <button onclick="showPage('telegram', this)">
-        تلگرام
-    </button>
-
-    <button onclick="showPage('support', this)">
-        پشتیبانی
-    </button>
-
+    <button class="active" onclick="showPage('home',this)">صفحه اصلی</button>
+    <button onclick="showPage('join',this)">ورود به سرور</button>
+    <button onclick="showPage('register',this)">ثبت‌نام و ورود</button>
+    <button onclick="showPage('telegram',this)">تلگرام</button>
+    <button onclick="showPage('support',this)">پشتیبانی</button>
 </nav>
-
-<!-- HOME -->
 
 <section id="home" class="page active">
 
@@ -1059,7 +759,7 @@ footer {
 
         <div class="status-line">
             <span id="statusDot" class="status-dot"></span>
-            <span id="serverStatus">در حال بررسی...</span>
+            <span id="serverStatus" class="checking-text">در حال بررسی...</span>
         </div>
 
         <div class="player-count">
@@ -1069,12 +769,7 @@ footer {
             <strong id="maxPlayers">---</strong>
         </div>
 
-        <p id="lastCheck" class="last-check">
-            در انتظار دریافت اطلاعات...
-        </p>
-
         <div class="ip-box">
-
             <span class="ip-address" id="serverIP">
                 bazigame.aternos.me:40984
             </span>
@@ -1082,93 +777,44 @@ footer {
             <button class="copy-button" onclick="copyIP()">
                 کپی آدرس
             </button>
-
         </div>
 
     </div>
-
 </section>
 
-<!-- JOIN -->
-
 <section id="join" class="page">
-
     <h2>چگونه وارد سرور شویم؟</h2>
 
     <div class="info-card">
+        <p>برای ورود به سرور ابتدا وارد Minecraft Java Edition شوید.</p>
+        <p>سپس از قسمت Multiplayer وارد بخش Add Server شوید.</p>
+        <p>اطلاعات زیر را وارد کنید:</p>
 
-        <p>
-            برای ورود به سرور ابتدا وارد Minecraft Java Edition شوید.
-        </p>
+        <span class="command">bazigame.aternos.me:40984</span>
 
-        <p>
-            سپس از قسمت Multiplayer وارد بخش Add Server شوید.
-        </p>
-
-        <p>
-            اطلاعات زیر را وارد کنید:
-        </p>
-
-        <span class="command">
-            bazigame.aternos.me:40984
-        </span>
-
-        <p>
-            در پایان روی Done و سپس Join Server کلیک کنید.
-        </p>
-
+        <p>در پایان روی Done و سپس Join Server کلیک کنید.</p>
     </div>
-
 </section>
 
-<!-- REGISTER -->
-
 <section id="register" class="page">
-
     <h2>ثبت‌نام و ورود به سرور</h2>
 
     <div class="info-card">
-
         <h3>ساخت حساب کاربری</h3>
-
-        <p>
-            در اولین ورود به سرور، برای ثبت‌نام از دستور زیر استفاده کنید:
-        </p>
-
-        <span class="command">
-            /register Password Password
-        </span>
-
-        <p>
-            به‌جای Password رمز دلخواه خودتان را دو بار وارد کنید.
-        </p>
-
+        <p>در اولین ورود به سرور، برای ثبت‌نام از دستور زیر استفاده کنید:</p>
+        <span class="command">/register Password Password</span>
+        <p>به‌جای Password رمز دلخواه خودتان را دو بار وارد کنید.</p>
     </div>
 
     <div class="info-card">
-
         <h3>ورود به حساب کاربری</h3>
-
-        <p>
-            در دفعات بعدی برای ورود از دستور زیر استفاده کنید:
-        </p>
-
-        <span class="command">
-            /login Password
-        </span>
-
-        <p>
-            رمز عبوری که هنگام ثبت‌نام انتخاب کرده‌اید را وارد کنید.
-        </p>
-
+        <p>در دفعات بعدی برای ورود از دستور زیر استفاده کنید:</p>
+        <span class="command">/login Password</span>
+        <p>رمز عبوری که هنگام ثبت‌نام انتخاب کرده‌اید را وارد کنید.</p>
     </div>
-
 </section>
 
-<!-- TELEGRAM -->
-
 <section id="telegram" class="page">
-
     <h2>کانال تلگرام</h2>
 
     <p>
@@ -1176,21 +822,15 @@ footer {
         به کانال تلگرام ما بپیوندید.
     </p>
 
-    <a
-        class="telegram-link"
-        href="https://t.me/Brownno01"
-        target="_blank"
-        rel="noopener noreferrer"
-    >
+    <a class="telegram-link"
+       href="https://t.me/Brownno01"
+       target="_blank"
+       rel="noopener noreferrer">
         ورود به کانال تلگرام
     </a>
-
 </section>
 
-<!-- SUPPORT -->
-
 <section id="support" class="page">
-
     <h2>پشتیبانی</h2>
 
     <p>
@@ -1198,15 +838,12 @@ footer {
         از طریق تلگرام با پشتیبانی در ارتباط باشید.
     </p>
 
-    <a
-        class="telegram-link"
-        href="https://t.me/emranso"
-        target="_blank"
-        rel="noopener noreferrer"
-    >
+    <a class="telegram-link"
+       href="https://t.me/emranso"
+       target="_blank"
+       rel="noopener noreferrer">
         ارتباط با پشتیبانی
     </a>
-
 </section>
 
 <footer>
@@ -1217,129 +854,154 @@ footer {
 
 /* PAGE NAVIGATION */
 
-function showPage(pageId, button) {
+function showPage(pageId,button){
 
-    document.querySelectorAll('.page').forEach(page => {
+    document.querySelectorAll('.page').forEach(page=>{
         page.classList.remove('active');
     });
 
-    document.querySelectorAll('nav button').forEach(btn => {
+    document.querySelectorAll('nav button').forEach(btn=>{
         btn.classList.remove('active');
     });
 
-    const page = document.getElementById(pageId);
+    const page=document.getElementById(pageId);
 
-    if (page) {
+    if(page){
         page.classList.add('active');
     }
 
-    if (button) {
+    if(button){
         button.classList.add('active');
     }
 
     window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
+        top:0,
+        behavior:'auto'
     });
 }
 
 /* COPY SERVER IP */
 
-async function copyIP() {
+async function copyIP(){
 
-    const ip = 'bazigame.aternos.me:40984';
+    const ip='bazigame.aternos.me:40984';
+    const button=document.querySelector('.copy-button');
+    const oldText=button.textContent;
 
-    try {
+    try{
 
         await navigator.clipboard.writeText(ip);
 
-        const button = document.querySelector('.copy-button');
-        const oldText = button.textContent;
+        button.textContent='کپی شد!';
 
-        button.textContent = 'کپی شد!';
+        setTimeout(()=>{
+            button.textContent=oldText;
+        },1800);
 
-        setTimeout(() => {
-            button.textContent = oldText;
-        }, 1800);
+    }catch(error){
 
-    } catch (error) {
+        const textArea=document.createElement('textarea');
 
-        const textArea = document.createElement('textarea');
-
-        textArea.value = ip;
+        textArea.value=ip;
         document.body.appendChild(textArea);
-
         textArea.select();
-        document.execCommand('copy');
+
+        const copied=document.execCommand('copy');
 
         textArea.remove();
 
-        alert('آدرس سرور کپی شد');
+        if(copied){
+            button.textContent='کپی شد!';
+            setTimeout(()=>{
+                button.textContent=oldText;
+            },1800);
+        }else{
+            alert('کپی انجام نشد. آدرس را دستی کپی کنید.');
+        }
     }
 }
 
 /* SERVER STATUS API */
 
-const SERVER = 'bazigame.aternos.me:40984';
+const SERVER='bazigame.aternos.me:40984';
 
-const API_URLS = [
-    `https://api.mc-status.com/v1/status/java/${SERVER}`,
-    `https://api.mcstatus.io/v2/status/java/${SERVER}?query=false&timeout=8`
+const API_URLS=[
+    `https://api.mcstatus.io/v2/status/java/${encodeURIComponent(SERVER)}?query=false&timeout=8`,
+    `https://api.mcsrvstat.us/3/${encodeURIComponent(SERVER)}`
 ];
 
-async function requestServerAPI(url) {
+async function requestServerAPI(url){
 
-    const controller = new AbortController();
+    const controller=new AbortController();
 
-    const timeout = setTimeout(() => {
+    const timeout=setTimeout(()=>{
         controller.abort();
-    }, 10000);
+    },11000);
 
-    try {
+    try{
 
-        const response = await fetch(url, {
-            method: 'GET',
-            cache: 'no-store',
-            signal: controller.signal
+        const response=await fetch(url,{
+            method:'GET',
+            cache:'no-store',
+            signal:controller.signal,
+            headers:{
+                'Accept':'application/json'
+            }
         });
 
-        if (!response.ok) {
+        if(!response.ok){
             throw new Error(`HTTP ${response.status}`);
         }
 
-        const data = await response.json();
+        const data=await response.json();
 
-        if (typeof data.online !== 'boolean') {
+        if(typeof data.online!=='boolean'){
             throw new Error('Invalid API response');
         }
 
         return data;
 
-    } finally {
+    }finally{
         clearTimeout(timeout);
     }
 }
 
-async function checkServer() {
+/* NORMALIZE DIFFERENT API FORMATS */
 
-    let offlineResponse = null;
-    let lastError = null;
+function normalizeServerData(data){
 
-    for (const url of API_URLS) {
+    const players=data.players || {};
 
-        try {
+    const online=Number(players.online);
+    const max=Number(players.max ?? players.max_players);
 
-            const data = await requestServerAPI(url);
+    return{
+        online:data.online,
+        playersOnline:Number.isFinite(online)?online:0,
+        playersMax:Number.isFinite(max)?max:0
+    };
+}
 
-            if (data.online === true) {
-                return data;
+async function checkServer(){
+
+    let offlineResponse=null;
+    let lastError=null;
+
+    for(const url of API_URLS){
+
+        try{
+
+            const data=await requestServerAPI(url);
+
+            if(data.online===true){
+                return normalizeServerData(data);
             }
 
-            offlineResponse = data;
+            offlineResponse=normalizeServerData(data);
 
-        } catch (error) {
+        }catch(error){
 
-            lastError = error;
+            lastError=error;
 
             console.warn(
                 'Server API error:',
@@ -1349,99 +1011,76 @@ async function checkServer() {
         }
     }
 
-    if (offlineResponse) {
+    if(offlineResponse){
         return offlineResponse;
     }
 
     throw lastError || new Error('All APIs failed');
 }
 
-let checkingServer = false;
+/* UPDATE STATUS DISPLAY */
 
-async function updatePlayers() {
+let checkingServer=false;
 
-    if (checkingServer) return;
+async function updatePlayers(){
 
-    checkingServer = true;
+    if(checkingServer)return;
 
-    const statusElement =
-        document.getElementById('serverStatus');
+    checkingServer=true;
 
-    const dotElement =
-        document.getElementById('statusDot');
+    const statusElement=document.getElementById('serverStatus');
+    const dotElement=document.getElementById('statusDot');
+    const onlineElement=document.getElementById('onlinePlayers');
+    const maxElement=document.getElementById('maxPlayers');
 
-    const onlineElement =
-        document.getElementById('onlinePlayers');
+    try{
 
-    const maxElement =
-        document.getElementById('maxPlayers');
+        const data=await checkServer();
 
-    const lastCheckElement =
-        document.getElementById('lastCheck');
+        if(data.online){
 
-    try {
+            statusElement.textContent='آنلاین';
+            statusElement.className='online-text';
 
-        const data = await checkServer();
+            dotElement.className='status-dot status-online';
 
-        if (data.online) {
+            onlineElement.textContent=data.playersOnline;
+            maxElement.textContent=data.playersMax;
 
-            statusElement.textContent = 'آنلاین';
-            statusElement.style.color = '#35e88b';
+        }else{
 
-            dotElement.className =
-                'status-dot status-online';
+            statusElement.textContent='آفلاین';
+            statusElement.className='offline-text';
 
-            onlineElement.textContent =
-                data.players?.online ?? 0;
+            dotElement.className='status-dot status-offline';
 
-            maxElement.textContent =
-                data.players?.max ?? 0;
-
-        } else {
-
-            statusElement.textContent = 'آفلاین';
-            statusElement.style.color = '#ff5555';
-
-            dotElement.className =
-                'status-dot status-offline';
-
-            onlineElement.textContent = '0';
-            maxElement.textContent = '0';
+            onlineElement.textContent='0';
+            maxElement.textContent=data.playersMax || '---';
         }
 
-        lastCheckElement.textContent =
-            'آخرین بررسی: ' +
-            new Date().toLocaleTimeString('fa-IR');
+    }catch(error){
 
-    } catch (error) {
+        console.error('Could not check server:',error);
 
-        console.error(
-            'Could not check server:',
-            error
-        );
+        statusElement.textContent='خطای دریافت وضعیت';
+        statusElement.className='error-text';
 
-        statusElement.textContent =
-            'خطای اتصال به API';
+        dotElement.className='status-dot status-error';
 
-        statusElement.style.color = '#ffb347';
+        onlineElement.textContent='---';
+        maxElement.textContent='---';
 
-        dotElement.className =
-            'status-dot status-error';
+    }finally{
 
-        onlineElement.textContent = '---';
-        maxElement.textContent = '---';
-
-        lastCheckElement.textContent =
-            'ارتباط با سرویس بررسی وضعیت برقرار نشد';
-
-    } finally {
-        checkingServer = false;
+        checkingServer=false;
     }
 }
 
 updatePlayers();
 
-setInterval(updatePlayers, 65000);
+/* Refresh every 65 seconds */
+
+setInterval(updatePlayers,65000);
 
 </script>
 
