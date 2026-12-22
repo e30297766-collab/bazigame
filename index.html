@@ -27,19 +27,192 @@ html {
     scroll-behavior: smooth;
 }
 
+
 body {
     margin: 0;
     min-height: 100vh;
     background:
-        radial-gradient(ellipse at 50% 5%, #172d50 0%, transparent 48%),
-        radial-gradient(ellipse at 85% 65%, #17113a 0%, transparent 40%),
-        radial-gradient(ellipse at 10% 85%, #09243c 0%, transparent 40%),
-        #080b12;
+        radial-gradient(ellipse at 50% 45%,
+            #171027 0%,
+            #0b0b19 28%,
+            #050711 65%,
+            #020309 100%);
     color: white;
     font-family: Tahoma, Arial, sans-serif;
     text-align: center;
     overflow-x: hidden;
     position: relative;
+}
+
+/* DEEP SPACE */
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 75% 30%,
+            #28144855 0%,
+            transparent 40%),
+        radial-gradient(ellipse at 15% 75%,
+            #102b5050 0%,
+            transparent 42%);
+}
+
+/* ستاره های ریز */
+
+.stars {
+    position: absolute;
+    inset: 0;
+    opacity: .9;
+    background-image:
+        radial-gradient(1px 1px at 5% 10%, white 99%, transparent),
+        radial-gradient(1px 1px at 12% 65%, white 99%, transparent),
+        radial-gradient(2px 2px at 18% 30%, #c9caff 99%, transparent),
+        radial-gradient(1px 1px at 25% 80%, white 99%, transparent),
+        radial-gradient(1px 1px at 33% 15%, white 99%, transparent),
+        radial-gradient(2px 2px at 40% 55%, #c7dfff 99%, transparent),
+        radial-gradient(1px 1px at 48% 90%, white 99%, transparent),
+        radial-gradient(1px 1px at 55% 25%, white 99%, transparent),
+        radial-gradient(2px 2px at 63% 70%, #d7caff 99%, transparent),
+        radial-gradient(1px 1px at 70% 12%, white 99%, transparent),
+        radial-gradient(1px 1px at 78% 50%, white 99%, transparent),
+        radial-gradient(2px 2px at 85% 85%, #b9dfff 99%, transparent),
+        radial-gradient(1px 1px at 94% 20%, white 99%, transparent);
+    animation: starTwinkle 8s ease-in-out infinite alternate;
+}
+
+/* ستاره های لایه دوم */
+
+.stars-two {
+    position: absolute;
+    inset: 0;
+    opacity: .45;
+    background-image:
+        radial-gradient(1px 1px at 8% 45%, white 99%, transparent),
+        radial-gradient(1px 1px at 21% 20%, white 99%, transparent),
+        radial-gradient(1px 1px at 37% 72%, white 99%, transparent),
+        radial-gradient(1px 1px at 52% 42%, white 99%, transparent),
+        radial-gradient(1px 1px at 69% 90%, white 99%, transparent),
+        radial-gradient(1px 1px at 81% 17%, white 99%, transparent),
+        radial-gradient(1px 1px at 96% 65%, white 99%, transparent);
+    animation: starTwinkle 11s ease-in-out infinite alternate-reverse;
+}
+
+/* کهکشان دوردست */
+
+.nebula {
+    position: absolute;
+    width: 75vw;
+    height: 45vh;
+    border-radius: 50%;
+    opacity: .18;
+    pointer-events: none;
+}
+
+.nebula-blue {
+    top: 5%;
+    left: -30%;
+    background:
+        radial-gradient(ellipse,
+            #2354a8 0%,
+            #25205c 30%,
+            #11132d 55%,
+            transparent 72%);
+    transform: rotate(-25deg);
+}
+
+.nebula-purple {
+    bottom: 0;
+    right: -30%;
+    background:
+        radial-gradient(ellipse,
+            #7435a8 0%,
+            #30205f 30%,
+            #11132d 55%,
+            transparent 72%);
+    transform: rotate(25deg);
+}
+
+/* شهاب ها */
+
+.shooting-star {
+    position: absolute;
+    top: 18%;
+    left: -150px;
+    width: 110px;
+    height: 1px;
+    opacity: 0;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #9c9bff,
+        white
+    );
+    transform: rotate(-25deg);
+    animation: shootingStar 15s linear infinite;
+}
+
+.shooting-star-two {
+    top: 60%;
+    width: 75px;
+    animation-delay: 8s;
+}
+
+/* نور ستاره ها */
+
+.space-light {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 0 8px 2px #aaaaff77;
+    animation: lightPulse 5s ease-in-out infinite alternate;
+}
+
+.light-one {
+    top: 25%;
+    left: 18%;
+}
+
+.light-two {
+    top: 70%;
+    right: 15%;
+    animation-delay: 2s;
+}
+
+.light-three {
+    top: 45%;
+    right: 35%;
+    animation-delay: 3s;
+}
+
+@keyframes starTwinkle {
+    from { opacity: .35; }
+    to { opacity: .9; }
+}
+
+@keyframes shootingStar {
+    0%, 75% {
+        opacity: 0;
+        transform: translate3d(0,0,0) rotate(-25deg);
+    }
+    78% { opacity: .8; }
+    88% {
+        opacity: .7;
+        transform: translate3d(120vw,45vh,0) rotate(-25deg);
+    }
+    89%,100% { opacity: 0; }
+}
+
+@keyframes lightPulse {
+    from { opacity: .2; }
+    to { opacity: .9; }
+}
+
 }
 
 /* =================================
