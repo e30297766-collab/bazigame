@@ -10,52 +10,108 @@
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+
 body{
-    margin:0;min-height:100vh;overflow-x:hidden;
-    background:#03040d;color:white;
-    font-family:Tahoma,Arial,sans-serif;text-align:center
+    margin:0;
+    min-height:100vh;
+    overflow-x:hidden;
+    background:#03040d;
+    color:white;
+    font-family:Tahoma,Arial,sans-serif;
+    text-align:center;
 }
 
 /* BACKGROUND */
 .background{
-    position:fixed;inset:0;z-index:0;overflow:hidden;
+    position:fixed;
+    inset:0;
+    z-index:0;
+    overflow:hidden;
     pointer-events:none;
     background:
-      linear-gradient(180deg,rgba(2,5,18,.25),rgba(2,5,18,.18) 45%,rgba(1,4,13,.65)),
-      url("https://images8.alphacoders.com/383/thumb-1920-383207.jpg")
-      #030817;
-}
-.background:after{
-    content:"";position:absolute;inset:0;
-    background:
-      linear-gradient(180deg,rgba(2,5,18,.12),transparent 40%,rgba(1,4,13,.55)),
-      radial-gradient(ellipse at 50% 40%,transparent 25%,rgba(0,0,15,.35) 100%);
+        radial-gradient(ellipse at 50% 35%,#14234a 0%,transparent 48%),
+        radial-gradient(ellipse at 10% 80%,#101b43 0%,transparent 45%),
+        radial-gradient(ellipse at 90% 15%,#21143f 0%,transparent 40%),
+        linear-gradient(180deg,#030817 0%,#070d22 55%,#02040d 100%);
 }
 
-/* SOFT SPACE GLOW */
-.space-glow{
-    position:absolute;width:55vw;height:40vw;
-    border-radius:50%;filter:blur(65px);opacity:.16;
+.background:after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+        radial-gradient(ellipse at 50% 45%,transparent 20%,rgba(0,0,15,.3) 100%),
+        linear-gradient(180deg,transparent 65%,rgba(0,0,0,.4));
 }
-.glow-one{top:0;left:-20%;background:#315eff}
-.glow-two{right:-20%;bottom:0;background:#713bba}
+
+/* SPACE GLOW */
+.space-glow{
+    position:absolute;
+    width:55vw;
+    height:40vw;
+    border-radius:50%;
+    filter:blur(65px);
+    opacity:.16;
+}
+
+.glow-one{
+    top:0;
+    left:-20%;
+    background:#315eff;
+}
+
+.glow-two{
+    right:-20%;
+    bottom:0;
+    background:#713bba;
+}
 
 /* STARS */
-.star-layer{position:absolute;inset:0}
+.star-layer{
+    position:absolute;
+    inset:0;
+}
+
 .star{
-    position:absolute;width:2px;height:2px;border-radius:50%;
-    background:#fff;box-shadow:0 0 7px 2px #b9dfff99;
+    position:absolute;
+    width:2px;
+    height:2px;
+    border-radius:50%;
+    background:#fff;
+    box-shadow:0 0 7px 2px #b9dfff99;
     animation:twinkle 3.5s ease-in-out infinite alternate;
 }
-.star.big{width:4px;height:4px;box-shadow:0 0 9px 3px #a9d8ff}
-.star.cross:before,.star.cross:after{
-    content:"";position:absolute;left:50%;top:50%;
+
+.star.big{
+    width:4px;
+    height:4px;
+    box-shadow:0 0 9px 3px #a9d8ff;
+}
+
+.star.cross:before,
+.star.cross:after{
+    content:"";
+    position:absolute;
+    left:50%;
+    top:50%;
     transform:translate(-50%,-50%);
     background:linear-gradient(transparent,#fff,transparent);
 }
-.star.cross:before{width:1px;height:22px}
-.star.cross:after{width:22px;height:1px}
-@keyframes twinkle{from{opacity:.25;transform:scale(.7)}to{opacity:1;transform:scale(1.3)}}
+
+.star.cross:before{
+    width:1px;
+    height:22px;
+}
+
+.star.cross:after{
+    width:22px;
+    height:1px;
+}
+
+@keyframes twinkle{
+    from{opacity:.25;transform:scale(.7)}
+    to{opacity:1;transform:scale(1.3)}
+}
 
 .s1{top:8%;left:12%;animation-delay:1s}
 .s2{top:18%;left:80%;animation-delay:2s}
@@ -82,175 +138,384 @@ body{
 .s23{top:52%;left:4%;animation-delay:2.8s}
 .s24{top:36%;left:78%;animation-delay:1.1s}
 
-/* METEORS */
-.meteor-layer{position:absolute;inset:0;overflow:hidden}
+/* RANDOM METEORS */
+.meteor-layer{
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+}
+
 .meteor{
-    position:absolute;width:var(--length,65px);height:1.5px;
+    position:absolute;
+    width:var(--length,65px);
+    height:var(--thickness,1.5px);
     border-radius:50%;
-    background:linear-gradient(90deg,#fff,#9de4ff 15%,#476eff 45%,transparent);
-    box-shadow:0 0 6px #65baff88;
-    opacity:0;transform:rotate(45deg);
+    background:linear-gradient(
+        90deg,
+        #fff 0%,
+        #c8efff 12%,
+        #75baff 40%,
+        transparent 100%
+    );
+    box-shadow:0 0 7px #65baff99;
+    opacity:0;
+    transform:rotate(45deg);
     transform-origin:left center;
-    animation:meteorFlight var(--duration,9s) linear infinite;
+    animation:meteorFlight var(--duration,7s) linear infinite;
     animation-delay:var(--delay,0s);
+    will-change:transform,opacity;
 }
+
 .meteor:after{
-    content:"";position:absolute;left:-2px;top:-2px;
-    width:5px;height:5px;border-radius:50%;
-    background:white;box-shadow:0 0 8px 2px #8cd8ff;
+    content:"";
+    position:absolute;
+    left:-2px;
+    top:50%;
+    transform:translateY(-50%);
+    width:var(--head-size,4px);
+    height:var(--head-size,4px);
+    border-radius:50%;
+    background:white;
+    box-shadow:0 0 8px 2px #8cd8ff;
 }
+
 @keyframes meteorFlight{
-    0%{opacity:0;transform:translate3d(0,0,0) rotate(45deg)}
+    0%{
+        opacity:0;
+        transform:translate3d(0,0,0) rotate(45deg);
+    }
     8%{opacity:1}
-    75%{opacity:.8}
-    100%{opacity:0;transform:translate3d(-85vw,-75vh,0) rotate(45deg)}
+    70%{opacity:.9}
+    100%{
+        opacity:0;
+        transform:translate3d(
+            var(--travel-x,-85vw),
+            var(--travel-y,-75vh),
+            0
+        ) rotate(45deg);
+    }
 }
-.m1{top:85%;right:-5%;--delay:0s;--duration:9s;--length:65px}
-.m2{top:65%;right:5%;--delay:3s;--duration:8s;--length:55px}
-.m3{top:95%;right:30%;--delay:6s;--duration:10s;--length:75px}
-.m4{top:45%;right:-5%;--delay:9s;--duration:9s;--length:60px}
-.m5{top:75%;right:50%;--delay:12s;--duration:8s;--length:48px}
-.m6{top:30%;right:-10%;--delay:15s;--duration:10s;--length:70px}
 
 /* WEBSITE */
-header,nav,section,footer{position:relative;z-index:2}
-header{padding:35px 15px 15px}
+header,nav,section,footer{
+    position:relative;
+    z-index:2;
+}
+
+header{
+    padding:35px 15px 15px;
+}
+
 .logo-container{
-    position:relative;width:230px;height:230px;
-    margin:0 auto 15px;display:flex;
-    align-items:center;justify-content:center;
+    position:relative;
+    width:230px;
+    height:230px;
+    margin:0 auto 15px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
 }
+
 .logo-ring{
-    position:absolute;inset:5px;border-radius:50%;
-    background:conic-gradient(from 0deg,transparent,#477aff,#a65cff,transparent,#477aff,transparent);
+    position:absolute;
+    inset:5px;
+    border-radius:50%;
+    background:conic-gradient(
+        from 0deg,
+        transparent,
+        #477aff,
+        #a65cff,
+        transparent,
+        #477aff,
+        transparent
+    );
     animation:rotateRing 9s linear infinite;
-    -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));
-    mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));
+    -webkit-mask:radial-gradient(
+        farthest-side,
+        transparent calc(100% - 3px),
+        #000 calc(100% - 2px)
+    );
+    mask:radial-gradient(
+        farthest-side,
+        transparent calc(100% - 3px),
+        #000 calc(100% - 2px)
+    );
 }
+
 .logo-ring-two{
-    position:absolute;inset:17px;border:1px dashed #8c75ff;
-    border-radius:50%;opacity:.65;
+    position:absolute;
+    inset:17px;
+    border:1px dashed #8c75ff;
+    border-radius:50%;
+    opacity:.65;
     animation:rotateRing 16s linear infinite reverse;
 }
+
 .logo-ring-three{
-    position:absolute;inset:29px;border:1px solid #477aff55;border-radius:50%;
+    position:absolute;
+    inset:29px;
+    border:1px solid #477aff55;
+    border-radius:50%;
 }
+
 .logo{
-    width:145px;height:145px;object-fit:contain;
-    position:relative;z-index:2;border-radius:50%;
+    width:145px;
+    height:145px;
+    object-fit:contain;
+    position:relative;
+    z-index:2;
+    border-radius:50%;
     clip-path:circle(49% at 50% 50%);
     animation:logoFloat 4s ease-in-out infinite;
-    filter:drop-shadow(0 0 8px #547bff88) drop-shadow(0 0 18px #547bff44);
+    filter:
+        drop-shadow(0 0 8px #547bff88)
+        drop-shadow(0 0 18px #547bff44);
 }
-@keyframes rotateRing{to{transform:rotate(360deg)}}
-@keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+
+@keyframes rotateRing{
+    to{transform:rotate(360deg)}
+}
+
+@keyframes logoFloat{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-7px)}
+}
 
 header h1{
-    font-size:42px;letter-spacing:5px;margin:10px 0;
+    font-size:42px;
+    letter-spacing:5px;
+    margin:10px 0;
     text-shadow:0 0 20px #657fff88;
 }
+
 header .tagline{
-    color:#e1e9ff;font-size:16px;letter-spacing:1px;
-    margin:12px 0 5px;text-shadow:0 0 14px #789aff88;
+    color:#e1e9ff;
+    font-size:16px;
+    letter-spacing:1px;
+    margin:12px 0 5px;
+    text-shadow:0 0 14px #789aff88;
 }
-header .subtitle{color:#aab8df;letter-spacing:3px;font-size:12px}
+
+header .subtitle{
+    color:#aab8df;
+    letter-spacing:3px;
+    font-size:12px;
+}
 
 /* NAVIGATION */
 nav{
-    display:flex;justify-content:center;flex-wrap:wrap;
-    gap:10px;padding:20px 12px;
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:10px;
+    padding:20px 12px;
 }
+
 nav button{
-    background:rgba(12,18,42,.88);color:#dce5ff;
-    border:1px solid #596a9b;border-radius:12px;
-    padding:12px 20px;font-family:inherit;font-size:14px;
-    cursor:pointer;transition:background .2s,border-color .2s,transform .2s;
+    background:rgba(12,18,42,.88);
+    color:#dce5ff;
+    border:1px solid #596a9b;
+    border-radius:12px;
+    padding:12px 20px;
+    font-family:inherit;
+    font-size:14px;
+    cursor:pointer;
+    transition:background .2s,border-color .2s,transform .2s;
 }
-nav button:hover,nav button.active{
+
+nav button:hover,
+nav button.active{
     background:linear-gradient(135deg,#315cba,#6639a7);
-    border-color:#9c9bff;color:white;transform:translateY(-2px);
+    border-color:#9c9bff;
+    color:white;
+    transform:translateY(-2px);
     box-shadow:0 5px 20px #536dff33;
 }
 
 /* PAGES */
 .page{
-    display:none;max-width:760px;width:calc(100% - 30px);
-    margin:15px auto 35px;padding:30px 24px;
+    display:none;
+    max-width:760px;
+    width:calc(100% - 30px);
+    margin:15px auto 35px;
+    padding:30px 24px;
     background:rgba(7,11,27,.91);
-    border:1px solid #56618b;border-radius:20px;
+    border:1px solid #56618b;
+    border-radius:20px;
     box-shadow:0 10px 40px #0009;
     animation:pageAppear .35s ease;
     backdrop-filter:blur(8px);
 }
+
 .page.active{display:block}
-@keyframes pageAppear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-.page h2{color:#aabaff;margin-top:0;font-size:25px}
-.page p{color:#e0e6f7;line-height:2.2;font-size:15px}
-.page a{color:#8db4ff;text-decoration:none}
+
+@keyframes pageAppear{
+    from{opacity:0;transform:translateY(10px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+.page h2{
+    color:#aabaff;
+    margin-top:0;
+    font-size:25px;
+}
+
+.page p{
+    color:#e0e6f7;
+    line-height:2.2;
+    font-size:15px;
+}
+
+.page a{
+    color:#8db4ff;
+    text-decoration:none;
+}
 
 /* SERVER STATUS */
 .server-box{
-    margin:25px auto;padding:22px;
-    border:1px solid #596b9d;border-radius:16px;
+    margin:25px auto;
+    padding:22px;
+    border:1px solid #596b9d;
+    border-radius:16px;
     background:rgba(5,10,26,.88);
 }
-.server-box h3{color:#c5d0ff;margin-top:0}
+
+.server-box h3{
+    color:#c5d0ff;
+    margin-top:0;
+}
+
 .status-line{
-    display:flex;justify-content:center;align-items:center;
-    gap:10px;margin:18px 0;min-height:25px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:10px;
+    margin:18px 0;
+    min-height:25px;
 }
+
 .status-dot{
-    width:10px;height:10px;border-radius:50%;
-    background:#999;display:inline-block;flex-shrink:0;
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:#999;
+    display:inline-block;
+    flex-shrink:0;
 }
-.status-online{background:#35e88b;box-shadow:0 0 12px #35e88b}
-.status-offline{background:#ff5555;box-shadow:0 0 12px #ff5555}
-.status-error{background:#ffb347;box-shadow:0 0 12px #ffb347}
+
+.status-online{
+    background:#35e88b;
+    box-shadow:0 0 12px #35e88b;
+}
+
+.status-offline{
+    background:#ff5555;
+    box-shadow:0 0 12px #ff5555;
+}
+
+.status-error{
+    background:#ffb347;
+    box-shadow:0 0 12px #ffb347;
+}
+
 #serverStatus{font-weight:bold}
 #serverStatus.online-text{color:#35e88b}
 #serverStatus.offline-text{color:#ff6262}
 #serverStatus.error-text{color:#ffb347}
 #serverStatus.checking-text{color:#ffca68}
-.player-count{color:#e1e8ff;font-size:16px;margin:15px 0}
+
+.player-count{
+    color:#e1e8ff;
+    font-size:16px;
+    margin:15px 0;
+}
+
 .player-count strong{
-    color:#78caff;font-size:19px;
+    color:#78caff;
+    font-size:19px;
     text-shadow:0 0 10px #3489ff55;
 }
+
 .ip-box{
-    direction:ltr;display:flex;justify-content:center;
-    align-items:center;flex-wrap:wrap;gap:10px;margin-top:20px;
+    direction:ltr;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:20px;
 }
+
 .ip-address{
-    color:white;font-size:17px;padding:12px 15px;
-    border-radius:10px;border:1px solid #6579b5;
-    background:#111831;user-select:all;
+    color:white;
+    font-size:17px;
+    padding:12px 15px;
+    border-radius:10px;
+    border:1px solid #6579b5;
+    background:#111831;
+    user-select:all;
 }
+
 .copy-button{
     background:linear-gradient(135deg,#386bd1,#7045bb);
-    color:white;border:none;border-radius:10px;
-    padding:12px 18px;font-family:inherit;cursor:pointer;
+    color:white;
+    border:none;
+    border-radius:10px;
+    padding:12px 18px;
+    font-family:inherit;
+    cursor:pointer;
     transition:filter .2s,transform .2s;
 }
-.copy-button:hover{transform:translateY(-2px);filter:brightness(1.2)}
+
+.copy-button:hover{
+    transform:translateY(-2px);
+    filter:brightness(1.2);
+}
 
 /* OTHER CONTENT */
 .info-card{
-    background:rgba(16,21,43,.9);border:1px solid #46557f;
-    border-radius:13px;padding:15px;margin:15px 0;
+    background:rgba(16,21,43,.9);
+    border:1px solid #46557f;
+    border-radius:13px;
+    padding:15px;
+    margin:15px 0;
 }
+
 .command{
-    direction:ltr;display:block;padding:13px;margin:12px auto;
-    border-radius:9px;background:#080d1c;color:#8cb8ff;
-    border:1px solid #46557f;font-family:monospace;
-    font-size:14px;max-width:420px;user-select:all;
+    direction:ltr;
+    display:block;
+    padding:13px;
+    margin:12px auto;
+    border-radius:9px;
+    background:#080d1c;
+    color:#8cb8ff;
+    border:1px solid #46557f;
+    font-family:monospace;
+    font-size:14px;
+    max-width:420px;
+    user-select:all;
 }
+
 .telegram-link{
-    display:inline-block;margin:10px;padding:13px 22px;
-    border-radius:11px;background:#1769aa;
-    color:white!important;transition:background .2s,transform .2s;
+    display:inline-block;
+    margin:10px;
+    padding:13px 22px;
+    border-radius:11px;
+    background:#1769aa;
+    color:white!important;
+    transition:background .2s,transform .2s;
 }
-.telegram-link:hover{background:#278ad7;transform:translateY(-2px)}
-footer{padding:20px 10px 30px;color:#c0c9e2;font-size:12px}
+
+.telegram-link:hover{
+    background:#278ad7;
+    transform:translateY(-2px);
+}
+
+footer{
+    padding:20px 10px 30px;
+    color:#c0c9e2;
+    font-size:12px;
+}
 
 /* MOBILE */
 @media(max-width:600px){
@@ -263,8 +528,8 @@ footer{padding:20px 10px 30px;color:#c0c9e2;font-size:12px}
     nav button{padding:10px 13px;font-size:12px}
     .page{padding:22px 15px}
     .ip-address{font-size:14px}
-    .background{background-position:center center}
 }
+
 @media(max-width:380px){
     .logo-container{width:165px;height:165px}
     .logo{width:105px;height:105px}
@@ -272,8 +537,12 @@ footer{padding:20px 10px 30px;color:#c0c9e2;font-size:12px}
     nav button{padding:9px 10px;font-size:11px}
     .page{width:calc(100% - 20px)}
 }
+
 @media(prefers-reduced-motion:reduce){
-    *,*::before,*::after{animation:none!important;scroll-behavior:auto!important}
+    *,*::before,*::after{
+        animation:none!important;
+        scroll-behavior:auto!important;
+    }
 }
 </style>
 </head>
@@ -300,9 +569,14 @@ footer{padding:20px 10px 30px;color:#c0c9e2;font-size:12px}
     </div>
 
     <div class="meteor-layer">
-        <span class="meteor m1"></span><span class="meteor m2"></span>
-        <span class="meteor m3"></span><span class="meteor m4"></span>
-        <span class="meteor m5"></span><span class="meteor m6"></span>
+        <span class="meteor"></span>
+        <span class="meteor"></span>
+        <span class="meteor"></span>
+        <span class="meteor"></span>
+        <span class="meteor"></span>
+        <span class="meteor"></span>
+        <span class="meteor"></span>
+        <span class="meteor"></span>
     </div>
 </div>
 
@@ -313,6 +587,7 @@ footer{padding:20px 10px 30px;color:#c0c9e2;font-size:12px}
         <div class="logo-ring-three"></div>
         <img src="./logo.png" class="logo" alt="BAZIGAME Logo">
     </div>
+
     <h1>BAZIGAME</h1>
     <p class="tagline">سروری متفاوت برای نفراتی متفاوت</p>
     <p class="subtitle">MINECRAFT SERVER</p>
@@ -328,6 +603,7 @@ footer{padding:20px 10px 30px;color:#c0c9e2;font-size:12px}
 
 <section id="home" class="page active">
     <h2>به BAZIGAME خوش آمدید</h2>
+
     <p>
         به دنیای ماینکرفت ما خوش آمدید!
         اینجا می‌توانید با دوستانتان بازی کنید
@@ -336,6 +612,7 @@ footer{padding:20px 10px 30px;color:#c0c9e2;font-size:12px}
 
     <div class="server-box">
         <h3>وضعیت سرور</h3>
+
         <div class="status-line">
             <span id="statusDot" class="status-dot"></span>
             <span id="serverStatus" class="checking-text">در حال بررسی...</span>
@@ -357,6 +634,7 @@ footer{padding:20px 10px 30px;color:#c0c9e2;font-size:12px}
 
 <section id="join" class="page">
     <h2>چگونه وارد سرور شویم؟</h2>
+
     <div class="info-card">
         <p>برای ورود به سرور ابتدا وارد Minecraft Java Edition شوید.</p>
         <p>سپس از قسمت Multiplayer وارد بخش Add Server شوید.</p>
@@ -368,12 +646,14 @@ footer{padding:20px 10px 30px;color:#c0c9e2;font-size:12px}
 
 <section id="register" class="page">
     <h2>ثبت‌نام و ورود به سرور</h2>
+
     <div class="info-card">
         <h3>ساخت حساب کاربری</h3>
         <p>در اولین ورود به سرور، برای ثبت‌نام از دستور زیر استفاده کنید:</p>
         <span class="command">/register Password Password</span>
         <p>به‌جای Password رمز دلخواه خودتان را دو بار وارد کنید.</p>
     </div>
+
     <div class="info-card">
         <h3>ورود به حساب کاربری</h3>
         <p>در دفعات بعدی برای ورود از دستور زیر استفاده کنید:</p>
@@ -385,6 +665,7 @@ footer{padding:20px 10px 30px;color:#c0c9e2;font-size:12px}
 <section id="telegram" class="page">
     <h2>کانال تلگرام</h2>
     <p>برای اطلاع از اخبار، اطلاعیه‌ها و اتفاقات سرور به کانال تلگرام ما بپیوندید.</p>
+
     <a class="telegram-link" href="https://t.me/Brownno01" target="_blank" rel="noopener noreferrer">
         ورود به کانال تلگرام
     </a>
@@ -393,6 +674,7 @@ footer{padding:20px 10px 30px;color:#c0c9e2;font-size:12px}
 <section id="support" class="page">
     <h2>پشتیبانی</h2>
     <p>اگر مشکلی در ورود به سرور یا حساب کاربری دارید، از طریق تلگرام با پشتیبانی در ارتباط باشید.</p>
+
     <a class="telegram-link" href="https://t.me/emranso" target="_blank" rel="noopener noreferrer">
         ارتباط با پشتیبانی
     </a>
@@ -439,6 +721,41 @@ async function copyIP(){
         }
     }
 }
+
+/* RANDOM METEOR GENERATOR */
+const meteors=document.querySelectorAll('.meteor');
+
+function randomMeteor(meteor,first=false){
+    const random=(min,max)=>Math.random()*(max-min)+min;
+
+    const length=random(22,105);
+    const duration=random(4,12);
+    const thickness=random(.8,2.4);
+
+    meteor.style.setProperty('--length',length+'px');
+    meteor.style.setProperty('--thickness',thickness+'px');
+    meteor.style.setProperty('--head-size',random(2,5)+'px');
+    meteor.style.setProperty('--duration',duration+'s');
+
+    meteor.style.setProperty('--travel-x',-random(45,110)+'vw');
+    meteor.style.setProperty('--travel-y',-random(40,90)+'vh');
+
+    meteor.style.right=random(-15,100)+'%';
+    meteor.style.top=random(5,115)+'%';
+
+    meteor.style.setProperty(
+        '--delay',
+        first ? -random(0,12)+'s' : '0s'
+    );
+}
+
+meteors.forEach(meteor=>{
+    randomMeteor(meteor,true);
+
+    meteor.addEventListener('animationiteration',()=>{
+        randomMeteor(meteor);
+    });
+});
 
 /* SERVER STATUS API */
 const SERVER='bazigame.aternos.me:40984';
@@ -548,5 +865,6 @@ async function updatePlayers(){
 updatePlayers();
 setInterval(updatePlayers,65000);
 </script>
+
 </body>
 </html>
